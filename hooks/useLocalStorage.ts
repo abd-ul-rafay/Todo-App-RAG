@@ -44,7 +44,7 @@ const useLocalStorage = () => {
 
   const findTodoById = (id: string) => {
     return todos.find((todo) => todo.id === id);
-  };  
+  };
 
   return { todos, addTodo, editTodo, deleteTodo, findTodoById };
 };

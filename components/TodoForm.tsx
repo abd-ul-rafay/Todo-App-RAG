@@ -2,6 +2,8 @@
 
 import * as React from "react";
 import { Controller, useForm, SubmitHandler } from "react-hook-form";
+import Todo from "@/types/todo";
+import { v4 as uuidv4 } from "uuid";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { todoSchema } from "@/lib/schemas/todo";
 import { Button } from "@/components/ui/button";
@@ -19,15 +21,13 @@ import {
   InputGroupAddon,
   InputGroupText,
 } from "@/components/ui/input-group";
-import Todo from "@/types/todo";
-import { v4 as uuidv4 } from "uuid";
 
-type TodoFormProps = {
+interface ITodoFormProps {
   defaultValues?: Partial<Todo>;
   onSubmit: (data: Todo) => void;
-};
+}
 
-export default function TodoForm({ defaultValues, onSubmit }: TodoFormProps) {
+export default function TodoForm({ defaultValues, onSubmit }: ITodoFormProps) {
   const form = useForm<Todo>({
     resolver: zodResolver(todoSchema),
     defaultValues: {
@@ -59,7 +59,7 @@ export default function TodoForm({ defaultValues, onSubmit }: TodoFormProps) {
               control={form.control}
               render={({ field, fieldState }) => (
                 <Field data-invalid={fieldState.invalid}>
-                  <FieldLabel htmlFor="title">Title *</FieldLabel>
+                  <FieldLabel htmlFor="title">Title*</FieldLabel>
                   <Input
                     {...field}
                     id="title"

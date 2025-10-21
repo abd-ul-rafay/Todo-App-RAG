@@ -4,11 +4,11 @@ import { Button } from "@/components/ui/button";
 import { ListTodo } from "lucide-react";
 import { useRouter } from "next/navigation";
 
-export default function CreateTodoButton() {
+export default function CreateButton() {
   const router = useRouter();
 
   const handleCreate = () => {
-    router.push("/todos/new");
+    router.push("/todos/create");
   };
 
   return (

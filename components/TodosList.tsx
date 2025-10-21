@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import TodoItem from "@/components/TodoItem";
 import { useTodos } from "@/context/TodosContext";
