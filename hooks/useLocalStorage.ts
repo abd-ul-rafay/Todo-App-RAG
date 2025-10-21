@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
-import type { TodoData } from "@/lib/validation";
+import Todo from "@/types/todo";
 
 const useLocalStorage = () => {
-  const [todos, setTodos] = useState<TodoData[]>(() => {
+  const [todos, setTodos] = useState<Todo[]>(() => {
     try {
       const stored = localStorage.getItem("todos");
       return stored ? JSON.parse(stored) : [];
@@ -14,15 +14,14 @@ const useLocalStorage = () => {
   useEffect(() => {
     try {
       localStorage.setItem("todos", JSON.stringify(todos));
-    } catch {
-    }
+    } catch {}
   }, [todos]);
 
-  const addTodo = (todo: TodoData) => {
+  const addTodo = (todo: Todo) => {
     setTodos((prev) => [todo, ...prev]);
   };
 
-  const editTodo = (id: string, updatedData: TodoData) => {
+  const editTodo = (id: string, updatedData: Todo) => {
     setTodos((prev) => {
       const updated = prev.map((todo) => (todo.id === id ? updatedData : todo));
       return updated;

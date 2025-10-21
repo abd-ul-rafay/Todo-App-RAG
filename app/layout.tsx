@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
-import { Roboto } from "next/font/google";
-import "./globals.css";
+import { Poppins } from "next/font/google";
 import { TodosProvider } from "@/context/TodosContext";
+import Header from "@/components/Header";
+import "./globals.css";
 
-const roboto = Roboto({
-  subsets: ["latin"],
-});
+const poppins = Poppins({ weight: "400" });
 
 export const metadata: Metadata = {
   title: "Todo App",
@@ -18,8 +17,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`${roboto.className} antialiased`}>
+    <html lang="en" className="dark">
+      <body className={`${poppins.className} antialiased`}>
+        <Header />
         <TodosProvider>{children}</TodosProvider>
       </body>
     </html>

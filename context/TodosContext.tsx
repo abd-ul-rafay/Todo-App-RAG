@@ -2,12 +2,12 @@
 
 import { createContext, useContext } from "react";
 import useLocalStorage from "@/hooks/useLocalStorage";
-import type { TodoData } from "@/lib/validation";
+import Todo from "@/types/todo";
 
 type TodosContextType = {
-  todos: TodoData[];
-  addTodo: (todo: TodoData) => void;
-  editTodo: (id: string, updatedData: TodoData) => void;
+  todos: Todo[];
+  addTodo: (todo: Todo) => void;
+  editTodo: (id: string, updatedData: Todo) => void;
   deleteTodo: (id: string) => void;
 };
 

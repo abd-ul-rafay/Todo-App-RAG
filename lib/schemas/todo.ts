@@ -17,5 +17,3 @@ export const todoSchema = z.object({
   isDone: z.boolean().default(false),
   date: z.date().default(() => new Date()),
 });
-
-export type TodoData = z.infer<typeof todoSchema>;
