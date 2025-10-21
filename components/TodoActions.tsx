@@ -1,19 +1,38 @@
 "use client";
 
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Edit, Trash2 } from "lucide-react";
+import { useRouter } from "next/navigation";
+import {
+  AlertDialog,
+  AlertDialogTrigger,
+  AlertDialogContent,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogCancel,
+  AlertDialogAction,
+} from "@/components/ui/alert-dialog";
+import { useTodos } from "@/context/TodosContext";
 
 interface ITodoActionsProps {
   todoId: string;
 }
 
 export default function TodoActions({ todoId }: ITodoActionsProps) {
+  const router = useRouter();
+  const { deleteTodo } = useTodos();
+  const [open, setOpen] = useState(false);
+
   const handleEdit = () => {
-    console.log("Edit", todoId);
+    router.push(`/todos/${todoId}/edit`);
   };
 
   const handleDelete = () => {
-    console.log("Delete", todoId);
+    deleteTodo(todoId);
+    setOpen(false);
   };
 
   return (
@@ -21,9 +40,30 @@ export default function TodoActions({ todoId }: ITodoActionsProps) {
       <Button size="sm" variant="outline" onClick={handleEdit}>
         <Edit className="w-4 h-4 mr-1" /> Edit
       </Button>
-      <Button size="sm" variant="destructive" onClick={handleDelete}>
-        <Trash2 className="w-4 h-4 mr-1" /> Delete
-      </Button>
+
+      <AlertDialog open={open} onOpenChange={setOpen}>
+        <AlertDialogTrigger asChild>
+          <Button size="sm" variant="destructive">
+            <Trash2 className="w-4 h-4 mr-1" /> Delete
+          </Button>
+        </AlertDialogTrigger>
+
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Delete Todo?</AlertDialogTitle>
+            <AlertDialogDescription>
+              This action cannot be undone. Are you sure you want to delete this
+              todo?
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction onClick={handleDelete}>
+              Yes, delete
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }

@@ -1,17 +1,15 @@
-"use client";
+"use client"
 
 import TodoItem from "@/components/TodoItem";
-import { todos } from "@/lib/todos";
+import { useTodos } from "@/context/TodosContext";
 
 export default function TodosList() {
+  const { todos } = useTodos();
+
   return (
     <section>
-      <h2 className="mb-4 text-xl font-semibold">
-        Your Todos
-      </h2>
-
-      <div className="grid gap-4">
-        {todos.map(todo => (
+      <div className="grid gap-4 mb-8">
+        {todos.map((todo) => (
           <TodoItem key={todo.id} todo={todo} />
         ))}
       </div>

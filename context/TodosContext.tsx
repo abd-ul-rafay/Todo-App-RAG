@@ -9,15 +9,16 @@ type TodosContextType = {
   addTodo: (todo: Todo) => void;
   editTodo: (id: string, updatedData: Todo) => void;
   deleteTodo: (id: string) => void;
+  findTodoById: (id: string) => Todo | undefined;
 };
 
 const TodosContext = createContext<TodosContextType | null>(null);
 
 export const TodosProvider = ({ children }: { children: React.ReactNode }) => {
-  const { todos, addTodo, editTodo, deleteTodo } = useLocalStorage();
+  const { todos, addTodo, editTodo, deleteTodo, findTodoById } = useLocalStorage();
 
   return (
-    <TodosContext.Provider value={{ todos, addTodo, editTodo, deleteTodo }}>
+    <TodosContext.Provider value={{ todos, addTodo, editTodo, deleteTodo, findTodoById }}>
       {children}
     </TodosContext.Provider>
   );

@@ -2,20 +2,29 @@ import { useEffect, useState } from "react";
 import Todo from "@/types/todo";
 
 const useLocalStorage = () => {
-  const [todos, setTodos] = useState<Todo[]>(() => {
+  const [todos, setTodos] = useState<Todo[]>([]);
+  const [isClient, setIsClient] = useState(false);
+
+  // Initialize from localStorage only on client side
+  useEffect(() => {
+    setIsClient(true);
     try {
       const stored = localStorage.getItem("todos");
-      return stored ? JSON.parse(stored) : [];
+      if (stored) {
+        setTodos(JSON.parse(stored));
+      }
     } catch {
-      return [];
+      // Handle parsing errors gracefully
     }
-  });
+  }, []);
 
   useEffect(() => {
-    try {
-      localStorage.setItem("todos", JSON.stringify(todos));
-    } catch {}
-  }, [todos]);
+    if (isClient) {
+      try {
+        localStorage.setItem("todos", JSON.stringify(todos));
+      } catch {}
+    }
+  }, [todos, isClient]);
 
   const addTodo = (todo: Todo) => {
     setTodos((prev) => [todo, ...prev]);
@@ -23,6 +32,7 @@ const useLocalStorage = () => {
 
   const editTodo = (id: string, updatedData: Todo) => {
     setTodos((prev) => {
+      console.log("helllllllo");
       const updated = prev.map((todo) => (todo.id === id ? updatedData : todo));
       return updated;
     });
@@ -32,7 +42,11 @@ const useLocalStorage = () => {
     setTodos((prev) => prev.filter((todo) => todo.id !== id));
   };
 
-  return { todos, addTodo, editTodo, deleteTodo };
+  const findTodoById = (id: string) => {
+    return todos.find((todo) => todo.id === id);
+  };  
+
+  return { todos, addTodo, editTodo, deleteTodo, findTodoById };
 };
 
 export default useLocalStorage;

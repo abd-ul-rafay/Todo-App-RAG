@@ -2,7 +2,10 @@ import { z } from "zod";
 import { v4 as uuidv4 } from "uuid";
 
 export const todoSchema = z.object({
-  id: z.string().default(() => uuidv4()),
+  id: z
+    .string()
+    .default(() => uuidv4())
+    .optional(),
   title: z
     .string()
     .trim()
@@ -12,8 +15,11 @@ export const todoSchema = z.object({
     .string()
     .trim()
     .max(200, "Description can't be longer than 200 characters")
-    .optional()
-    .default(""),
-  isDone: z.boolean().default(false),
-  date: z.date().default(() => new Date()),
+    .default("")
+    .optional(),
+  isDone: z.boolean().default(false).optional(),
+  date: z
+    .date()
+    .default(() => new Date())
+    .optional(),
 });
