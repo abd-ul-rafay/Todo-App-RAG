@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
 import { TodosProvider } from "@/context/TodosContext";
 import Header from "@/components/Header";
-import "./globals.css";
+import "@/app/globals.css";
 
 const poppins = Poppins({ weight: "400" });
 

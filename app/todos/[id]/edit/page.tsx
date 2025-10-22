@@ -1,9 +1,10 @@
 "use client";
 
+import NotFound from "@/components/NotFound";
 import TodoForm from "@/components/TodoForm";
 import { useTodos } from "@/context/TodosContext";
 import Todo from "@/types/todo";
-import { notFound, useParams, useRouter } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 
 export default function EditTodo() {
   const router = useRouter();
@@ -12,7 +13,7 @@ export default function EditTodo() {
   const todo = findTodoById(id);
 
   if (!todo) {
-    notFound();
+    return <NotFound label="Todo" />;
   }
 
   const handleSubmit = (data: Todo) => {
