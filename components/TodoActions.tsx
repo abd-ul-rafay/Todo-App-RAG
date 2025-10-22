@@ -1,0 +1,70 @@
+"use client";
+
+import { useState } from "react";
+import { Edit, Trash2 } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { Button } from "@/components/ui/button";
+import {
+  AlertDialog,
+  AlertDialogTrigger,
+  AlertDialogContent,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogCancel,
+  AlertDialogAction,
+} from "@/components/ui/alert-dialog";
+import { useTodos } from "@/context/TodosContext";
+
+interface ITodoActionsProps {
+  todoId: string;
+  isDone: boolean;
+}
+
+export default function TodoActions({ todoId, isDone }: ITodoActionsProps) {
+  const router = useRouter();
+  const { deleteTodo } = useTodos();
+  const [open, setOpen] = useState(false);
+
+  const handleEdit = () => {
+    router.push(`/todos/${todoId}/edit`);
+  };
+
+  const handleDelete = () => {
+    deleteTodo(todoId);
+    setOpen(false);
+  };
+
+  return (
+    <div className="flex gap-2">
+      <Button size="sm" variant="outline" disabled={isDone} onClick={handleEdit}>
+        <Edit className="w-4 h-4 mr-1" /> Edit
+      </Button>
+
+      <AlertDialog open={open} onOpenChange={setOpen}>
+        <AlertDialogTrigger asChild>
+          <Button size="sm" variant="destructive">
+            <Trash2 className="w-4 h-4 mr-1" /> Delete
+          </Button>
+        </AlertDialogTrigger>
+
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Delete Todo?</AlertDialogTitle>
+            <AlertDialogDescription>
+              This action cannot be undone. Are you sure you want to delete this
+              todo?
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction onClick={handleDelete}>
+              Yes, delete
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    </div>
+  );
+}
