@@ -39,11 +39,11 @@ export default function TodoForm({ defaultValues, onSubmit }: ITodoFormProps) {
 
   const handleFormSubmit: SubmitHandler<Todo> = (data) => {
     const todoData: Todo = {
-      id: data.id || uuidv4(),
+      id: data.id || defaultValues?.id || uuidv4(),
       title: data.title,
       description: data.description || "",
       isDone: data.isDone || false,
-      date: data.date || new Date(),
+      date: data.date || defaultValues?.date || new Date(),
     };
 
     onSubmit(todoData);

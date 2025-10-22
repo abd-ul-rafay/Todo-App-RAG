@@ -54,7 +54,7 @@ export default function TodoItem({ todo }: ITodoItemProps) {
           </div>
 
           <p className="text-xs text-white/60">
-            {new Date(todo.date!).toLocaleDateString()}
+            {new Date(todo.date!).toLocaleString()}
           </p>
         </div>
       </CardHeader>
@@ -71,7 +71,7 @@ export default function TodoItem({ todo }: ITodoItemProps) {
           </p>
         )}
         <div className="mt-2">
-          <TodoActions todoId={todo.id!} />
+          <TodoActions todoId={todo.id!} isDone={todo.isDone!} />
         </div>
       </CardContent>
     </Card>

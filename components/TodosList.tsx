@@ -9,9 +9,11 @@ export default function TodosList() {
   return (
     <section>
       <div className="grid gap-4 mb-8">
-        {todos.map((todo) => (
-          <TodoItem key={todo.id} todo={todo} />
-        ))}
+        {todos.length === 0 ? (
+          <p className="text-center mt-8">Seems lonely in here, what are you up to?</p>
+        ) : (
+          todos.map((todo) => <TodoItem key={todo.id} todo={todo} />)
+        )}
       </div>
     </section>
   );

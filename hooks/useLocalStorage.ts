@@ -5,7 +5,6 @@ const useLocalStorage = () => {
   const [todos, setTodos] = useState<Todo[]>([]);
   const [isClient, setIsClient] = useState(false);
 
-  // Initialize from localStorage only on client side
   useEffect(() => {
     setIsClient(true);
     try {
@@ -13,8 +12,8 @@ const useLocalStorage = () => {
       if (stored) {
         setTodos(JSON.parse(stored));
       }
-    } catch {
-      // Handle parsing errors gracefully
+    } catch(err) {
+      console.log(err);
     }
   }, []);
 
@@ -32,7 +31,6 @@ const useLocalStorage = () => {
 
   const editTodo = (id: string, updatedData: Todo) => {
     setTodos((prev) => {
-      console.log("helllllllo");
       const updated = prev.map((todo) => (todo.id === id ? updatedData : todo));
       return updated;
     });
