@@ -16,7 +16,7 @@ export default function About() {
         <strong>mark your todos as done</strong>. It’s designed to be simple,
         fast, and intuitive so you can manage your tasks efficiently.
       </p>
-      <p className=" text-white/80">
+      <p className="text-white/80">
         Whether you want to track personal tasks, work items, or daily goals,
         this Todo App provides a clean and interactive interface to keep you
         organized.
