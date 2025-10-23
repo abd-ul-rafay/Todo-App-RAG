@@ -42,8 +42,9 @@ export default function TodoForm({ defaultValues, onSubmit }: ITodoFormProps) {
       id: data.id || defaultValues?.id || uuidv4(),
       title: data.title,
       description: data.description || "",
-      isDone: data.isDone || false,
-      date: data.date || defaultValues?.date || new Date(),
+      completed: data.completed || false,
+      createdAt:
+        data.createdAt || defaultValues?.createdAt || new Date().toISOString(),
     };
 
     onSubmit(todoData);

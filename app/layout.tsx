@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
+import { AuthProvider } from "@/context/AuthContext";
 import { TodosProvider } from "@/context/TodosContext";
 import Header from "@/components/Header";
 import "@/app/globals.css";
@@ -19,8 +20,10 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <body className={`${poppins.className} antialiased`}>
-        <Header />
-        <TodosProvider>{children}</TodosProvider>
+        <AuthProvider>
+          <Header />
+          <TodosProvider>{children}</TodosProvider>
+        </AuthProvider>
       </body>
     </html>
   );

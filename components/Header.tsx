@@ -3,9 +3,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import { useAuth } from "@/context/AuthContext";
 
 export default function Header() {
   const pathname = usePathname();
+  const { signOut } = useAuth();
 
   const navLinks = [
     { name: "Home", href: "/" },
@@ -33,6 +36,7 @@ export default function Header() {
               </Link>
             </li>
           ))}
+          <Button onClick={signOut}>Sign out</Button>
         </ul>
       </nav>
     </header>

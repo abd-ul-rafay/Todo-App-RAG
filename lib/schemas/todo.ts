@@ -17,9 +17,8 @@ export const todoSchema = z.object({
     .max(200, "Description can't be longer than 200 characters")
     .default("")
     .optional(),
-  isDone: z.boolean().default(false).optional(),
-  date: z
-    .date()
-    .default(() => new Date())
+  completed: z.boolean().default(false).optional(),
+  createdAt: z
+    .string()
     .optional(),
 });

@@ -19,10 +19,10 @@ import { useTodos } from "@/context/TodosContext";
 
 interface ITodoActionsProps {
   todoId: string;
-  isDone: boolean;
+  completed: boolean;
 }
 
-export default function TodoActions({ todoId, isDone }: ITodoActionsProps) {
+export default function TodoActions({ todoId, completed }: ITodoActionsProps) {
   const router = useRouter();
   const { deleteTodo } = useTodos();
   const [open, setOpen] = useState(false);
@@ -38,7 +38,7 @@ export default function TodoActions({ todoId, isDone }: ITodoActionsProps) {
 
   return (
     <div className="flex gap-2">
-      <Button size="sm" variant="outline" disabled={isDone} onClick={handleEdit}>
+      <Button size="sm" variant="outline" disabled={completed} onClick={handleEdit}>
         <Edit className="w-4 h-4 mr-1" /> Edit
       </Button>
 

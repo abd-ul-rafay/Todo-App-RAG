@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext } from "react";
-import useLocalStorage from "@/hooks/useLocalStorage";
+import useSupabaseTodos from "@/hooks/useSupabaseTodos";
 import Todo from "@/types/todo";
 
 type TodosContextType = {
@@ -16,7 +16,7 @@ const TodosContext = createContext<TodosContextType | null>(null);
 
 export const TodosProvider = ({ children }: { children: React.ReactNode }) => {
   const { todos, addTodo, editTodo, deleteTodo, findTodoById } =
-    useLocalStorage();
+    useSupabaseTodos();
 
   return (
     <TodosContext.Provider

@@ -16,7 +16,7 @@ export default function TodoItem({ todo }: ITodoItemProps) {
   const { editTodo } = useTodos();
 
   const toggleDone = () => {
-    editTodo(todo.id!, { ...todo, isDone: !todo.isDone });
+    editTodo(todo.id!, { ...todo, completed: !todo.completed });
   };
 
   return (
@@ -26,7 +26,7 @@ export default function TodoItem({ todo }: ITodoItemProps) {
           <div
             className={cn(
               "flex items-center gap-2",
-              todo.isDone && "opacity-70"
+              todo.completed && "opacity-70"
             )}
           >
             <Button
@@ -34,9 +34,9 @@ export default function TodoItem({ todo }: ITodoItemProps) {
               size="icon"
               onClick={toggleDone}
               className="h-auto w-auto p-0 hover:bg-transparent focus-visible:ring-0"
-              aria-label={todo.isDone ? "Mark as undone" : "Mark as done"}
+              aria-label={todo.completed ? "Mark as undone" : "Mark as done"}
             >
-              {todo.isDone ? (
+              {todo.completed ? (
                 <CheckCircle2 className="w-5 h-5 text-green-500" />
               ) : (
                 <Circle className="w-5 h-5 text-muted-foreground" />
@@ -46,7 +46,7 @@ export default function TodoItem({ todo }: ITodoItemProps) {
             <CardTitle
               className={cn(
                 "text-base font-medium",
-                todo.isDone && "line-through text-muted-foreground"
+                todo.completed && "line-through text-muted-foreground"
               )}
             >
               {todo.title}
@@ -54,7 +54,7 @@ export default function TodoItem({ todo }: ITodoItemProps) {
           </div>
 
           <p className="text-xs text-white/60">
-            {new Date(todo.date!).toLocaleString()}
+            {new Date(todo.createdAt!).toLocaleString()}
           </p>
         </div>
       </CardHeader>
@@ -64,14 +64,14 @@ export default function TodoItem({ todo }: ITodoItemProps) {
           <p
             className={cn(
               "text-sm text-white/60",
-              todo.isDone && "line-through text-white/40"
+              todo.completed && "line-through text-white/40"
             )}
           >
             {todo.description}
           </p>
         )}
         <div className="mt-2">
-          <TodoActions todoId={todo.id!} isDone={todo.isDone!} />
+          <TodoActions todoId={todo.id!} completed={todo.completed!} />
         </div>
       </CardContent>
     </Card>
