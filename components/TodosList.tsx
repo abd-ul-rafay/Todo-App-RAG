@@ -1,10 +1,31 @@
 "use client";
 
 import TodoItem from "@/components/TodoItem";
+import { useAuth } from "@/context/AuthContext";
 import { useTodos } from "@/context/TodosContext";
+import { Loader2 } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
 
 export default function TodosList() {
-  const { todos } = useTodos();
+  const { user } = useAuth();
+  const { todos, loading } = useTodos();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (!user) {
+      router.push("/auth");
+    }
+  }, [user, router]);
+
+  if (loading) {
+    return (
+      <div className="flex justify-center items-center mt-16">
+        <Loader2 className="w-6 h-6 animate-spin text-white/70" />
+        <p className="ml-2 text-white/70">Loading todos...</p>
+      </div>
+    );
+  }
 
   return (
     <section>

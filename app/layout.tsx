@@ -3,9 +3,13 @@ import { Poppins } from "next/font/google";
 import { AuthProvider } from "@/context/AuthContext";
 import { TodosProvider } from "@/context/TodosContext";
 import Header from "@/components/Header";
+import { Toaster } from "@/components/ui/sonner";
 import "@/app/globals.css";
 
-const poppins = Poppins({ weight: "400" });
+const poppins = Poppins({ 
+  weight: "400",
+  subsets: ["latin"]
+});
 
 export const metadata: Metadata = {
   title: "Todo App",
@@ -24,6 +28,7 @@ export default function RootLayout({
           <Header />
           <TodosProvider>{children}</TodosProvider>
         </AuthProvider>
+        <Toaster position="top-center" />
       </body>
     </html>
   );

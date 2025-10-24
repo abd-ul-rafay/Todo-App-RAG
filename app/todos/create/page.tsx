@@ -1,11 +1,14 @@
 "use client";
 
 import TodoForm from "@/components/TodoForm";
+import { useAuth } from "@/context/AuthContext";
 import { useTodos } from "@/context/TodosContext";
 import Todo from "@/types/todo";
 import { useRouter } from "next/navigation";
+import { useEffect } from "react";
 
 export default function CreateTodo() {
+  const { user } = useAuth();
   const { addTodo } = useTodos();
   const router = useRouter();
 
@@ -13,6 +16,12 @@ export default function CreateTodo() {
     addTodo(data);
     router.push("/");
   };
+
+  useEffect(() => {
+    if (!user) {
+      router.push("/auth");
+    }
+  }, [user, router]);
 
   return (
     <main className="mx-auto mt-8 max-w-2xl px-4">

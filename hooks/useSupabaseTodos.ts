@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { supabase } from "@/db/supabase";
+import { createBrowserClient } from "@supabase/ssr";
 import { useAuth } from "@/context/AuthContext";
 import Todo from "@/types/todo";
 import { v4 as uuidv4 } from "uuid";
@@ -17,6 +17,18 @@ const useSupabaseTodos = () => {
       setLoading(false);
       return;
     }
+
+    // Check if Supabase environment variables are available
+    if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+      console.warn("Supabase environment variables are not configured. Todos will not be loaded.");
+      setLoading(false);
+      return;
+    }
+
+    const supabase = createBrowserClient(
+      process.env.NEXT_PUBLIC_SUPABASE_URL,
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+    );
 
     const fetchTodos = async () => {
       const { data, error } = await supabase
@@ -40,6 +52,16 @@ const useSupabaseTodos = () => {
 
   const addTodo = async (todo: Todo) => {
     if (!user) return;
+    
+    if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+      console.error("Supabase environment variables are not configured.");
+      return;
+    }
+    
+    const supabase = createBrowserClient(
+      process.env.NEXT_PUBLIC_SUPABASE_URL,
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+    );
     const newTodo = { ...todo, id: todo.id || uuidv4(), user_id: user.id };
 
     const { error } = await supabase.from("todos").insert(newTodo);
@@ -53,6 +75,15 @@ const useSupabaseTodos = () => {
   };
 
   const editTodo = async (id: string, updatedData: Todo) => {
+    if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+      console.error("Supabase environment variables are not configured.");
+      return;
+    }
+    
+    const supabase = createBrowserClient(
+      process.env.NEXT_PUBLIC_SUPABASE_URL,
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+    );
     const { error } = await supabase
       .from("todos")
       .update(updatedData)
@@ -67,6 +98,15 @@ const useSupabaseTodos = () => {
   };
 
   const deleteTodo = async (id: string) => {
+    if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+      console.error("Supabase environment variables are not configured.");
+      return;
+    }
+    
+    const supabase = createBrowserClient(
+      process.env.NEXT_PUBLIC_SUPABASE_URL,
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+    );
     const { error } = await supabase.from("todos").delete().eq("id", id);
 
     if (error) {

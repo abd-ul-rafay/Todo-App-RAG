@@ -3,16 +3,15 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
 import { useAuth } from "@/context/AuthContext";
 
 export default function Header() {
   const pathname = usePathname();
-  const { signOut } = useAuth();
+  const { user } = useAuth();
 
   const navLinks = [
     { name: "Home", href: "/" },
-    { name: "About", href: "/about" },
+    { name: "Profile", href: "/profile" },
   ];
 
   return (
@@ -22,22 +21,25 @@ export default function Header() {
           Todo App
         </Link>
 
-        <ul className="flex items-center gap-6">
-          {navLinks.map((link) => (
-            <li key={link.href}>
-              <Link
-                href={link.href}
-                className={cn(
-                  "text-sm font-medium transition-colors hover:text-white/80",
-                  pathname === link.href ? "text-white" : "text-white/60"
-                )}
-              >
-                {link.name}
-              </Link>
-            </li>
-          ))}
-          <Button onClick={signOut}>Sign out</Button>
-        </ul>
+        {user && (
+          <div className="flex items-center gap-6">
+            <ul className="flex items-center gap-6">
+              {navLinks.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className={cn(
+                      "text-sm font-medium transition-colors hover:text-white/80",
+                      pathname === link.href ? "text-white" : "text-white/60"
+                    )}
+                  >
+                    {link.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </nav>
     </header>
   );

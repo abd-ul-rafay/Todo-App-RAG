@@ -10,17 +10,18 @@ type TodosContextType = {
   editTodo: (id: string, updatedData: Todo) => void;
   deleteTodo: (id: string) => void;
   findTodoById: (id: string) => Todo | undefined;
+  loading: boolean;
 };
 
 const TodosContext = createContext<TodosContextType | null>(null);
 
 export const TodosProvider = ({ children }: { children: React.ReactNode }) => {
-  const { todos, addTodo, editTodo, deleteTodo, findTodoById } =
+  const { todos, addTodo, editTodo, deleteTodo, findTodoById, loading } =
     useSupabaseTodos();
 
   return (
     <TodosContext.Provider
-      value={{ todos, addTodo, editTodo, deleteTodo, findTodoById }}
+      value={{ todos, addTodo, editTodo, deleteTodo, findTodoById, loading }}
     >
       {children}
     </TodosContext.Provider>
