@@ -6,9 +6,9 @@ import Header from "@/components/Header";
 import { Toaster } from "@/components/ui/sonner";
 import "@/app/globals.css";
 
-const poppins = Poppins({ 
+const poppins = Poppins({
   weight: "400",
-  subsets: ["latin"]
+  subsets: ["latin"],
 });
 
 export const metadata: Metadata = {

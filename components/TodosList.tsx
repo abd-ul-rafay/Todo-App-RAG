@@ -31,7 +31,9 @@ export default function TodosList() {
     <section>
       <div className="grid gap-4 mb-8">
         {todos.length === 0 ? (
-          <p className="text-center mt-8">Seems lonely in here, what are you up to?</p>
+          <p className="text-center mt-8">
+            Seems lonely in here, what are you up to?
+          </p>
         ) : (
           todos.map((todo) => <TodoItem key={todo.id} todo={todo} />)
         )}
