@@ -1,12 +1,16 @@
 "use client";
 
+import moment from "moment";
 import * as React from "react";
-import { Controller, useForm, SubmitHandler } from "react-hook-form";
-import Todo from "@/types/todo";
 import { v4 as uuidv4 } from "uuid";
-import { zodResolver } from "@hookform/resolvers/zod";
+import { Controller, useForm, SubmitHandler } from "react-hook-form";
+
+import Todo, { BaseTodo } from "@/types/todo";
+import { Input } from "@/components/ui/input";
 import { todoSchema } from "@/lib/schemas/todo";
 import { Button } from "@/components/ui/button";
+import { useAuth } from "@/context/AuthContext";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { Card, CardContent } from "@/components/ui/card";
 import {
   Field,
@@ -14,7 +18,6 @@ import {
   FieldError,
   FieldGroup,
 } from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
 import {
   InputGroup,
   InputGroupTextarea,
@@ -28,7 +31,9 @@ interface ITodoFormProps {
 }
 
 export default function TodoForm({ defaultValues, onSubmit }: ITodoFormProps) {
-  const form = useForm<Todo>({
+  const { user } = useAuth();
+
+  const form = useForm<BaseTodo>({
     resolver: zodResolver(todoSchema),
     defaultValues: {
       title: "",
@@ -37,14 +42,24 @@ export default function TodoForm({ defaultValues, onSubmit }: ITodoFormProps) {
     },
   });
 
-  const handleFormSubmit: SubmitHandler<Todo> = (data) => {
+  const handleFormSubmit: SubmitHandler<BaseTodo> = (data) => {
+    if (!user) {
+      console.error("User not logged in");
+      return;
+    }
+
     const todoData: Todo = {
-      id: data.id || defaultValues?.id || uuidv4(),
+      id: defaultValues?.id || uuidv4(),
       title: data.title,
       description: data.description || "",
-      completed: data.completed || false,
-      createdAt:
-        data.createdAt || defaultValues?.createdAt || new Date().toISOString(),
+      completed: defaultValues?.completed ?? false,
+      createdAt: defaultValues?.createdAt || moment().toISOString(),
+      updatedAt: defaultValues?.updatedAt,
+      deletedAt: defaultValues?.deletedAt,
+      createdBy: defaultValues?.createdBy || user.id,
+      updatedBy: defaultValues?.updatedBy,
+      deletedBy: defaultValues?.deletedBy,
+      isDeleted: defaultValues?.isDeleted ?? false,
     };
 
     onSubmit(todoData);

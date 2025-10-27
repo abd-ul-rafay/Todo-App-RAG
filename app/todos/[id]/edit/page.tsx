@@ -1,10 +1,11 @@
 "use client";
 
+import { useParams, useRouter } from "next/navigation";
+
+import Todo from "@/types/todo";
 import NotFound from "@/components/NotFound";
 import TodoForm from "@/components/TodoForm";
 import { useTodos } from "@/context/TodosContext";
-import Todo from "@/types/todo";
-import { useParams, useRouter } from "next/navigation";
 
 export default function EditTodo() {
   const router = useRouter();

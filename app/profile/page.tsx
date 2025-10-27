@@ -1,8 +1,13 @@
 "use client";
 
+import moment from "moment";
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
+
+import Loading from "@/components/Loading";
 import { useAuth } from "@/context/AuthContext";
+import { Button } from "@/components/ui/button";
+import { ProfileInfoItem } from "@/components/ProfileInfoItem";
 import {
   Card,
   CardHeader,
@@ -10,8 +15,6 @@ import {
   CardContent,
   CardFooter,
 } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { ProfileInfoItem } from "@/components/ProfileInfoItem";
 
 export default function Profile() {
   const { user, signOut } = useAuth();
@@ -19,9 +22,12 @@ export default function Profile() {
 
   useEffect(() => {
     if (!user) router.push("/auth");
-  }, [user, router]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user]);
 
-  if (!user) return null;
+  if (!user) {
+    return <Loading />
+  };
 
   return (
     <main className="mx-auto mt-8 max-w-2xl px-4">
@@ -36,7 +42,7 @@ export default function Profile() {
           <ProfileInfoItem label="User ID" value={user.id} small />
           <ProfileInfoItem
             label="Account Created"
-            value={new Date(user.created_at).toLocaleString()}
+            value={moment(user.created_at).format("MMM D, YYYY, h:mm A")}
           />
         </CardContent>
 

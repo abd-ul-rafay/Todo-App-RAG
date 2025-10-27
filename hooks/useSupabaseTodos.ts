@@ -1,24 +1,14 @@
 "use client";
 
-import { useEffect, useState, useMemo } from "react";
-import { createBrowserClient } from "@supabase/ssr";
-import { useAuth } from "@/context/AuthContext";
-import Todo from "@/types/todo";
+import { useEffect, useState } from "react";
 import { v4 as uuidv4 } from "uuid";
+import Todo from "@/types/todo";
+import { useAuth } from "@/context/AuthContext";
 
 const useSupabaseTodos = () => {
   const { user } = useAuth();
   const [todosList, setTodosList] = useState<Todo[]>([]);
   const [loading, setLoading] = useState(true);
-
-  const supabase = useMemo(
-    () =>
-      createBrowserClient(
-        process.env.NEXT_PUBLIC_SUPABASE_URL!,
-        process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-      ),
-    []
-  );
 
   useEffect(() => {
     if (!user) {
@@ -28,58 +18,43 @@ const useSupabaseTodos = () => {
     }
 
     const fetchTodos = async () => {
-      const { data, error } = await supabase
-        .from("todos")
-        .select("*")
-        .eq("user_id", user.id)
-        .order("createdAt", { ascending: false });
-
-      if (error) {
-        console.error("Error fetching todos:", error);
-      } else {
-        setTodosList(data as Todo[]);
-      }
-
+      const res = await fetch(`/api/todos?createdBy=${user.id}`);
+      const { data } = await res.json();
+      setTodosList(data);
       setLoading(false);
     };
 
     fetchTodos();
-  }, [user, supabase]);
+  }, [user]);
 
   const addTodo = async (todo: Todo) => {
     if (!user) return;
-
-    const newTodo = { ...todo, id: todo.id || uuidv4(), user_id: user.id };
-
-    const { error } = await supabase.from("todos").insert(newTodo);
-    if (error) {
-      console.error("Error adding todo:", error);
-      return;
-    }
-
+    const newTodo = { ...todo, id: todo.id || uuidv4(), createdBy: user.id };
+    await fetch("/api/todos", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(newTodo),
+    });
     setTodosList((prev) => [newTodo, ...prev]);
   };
 
   const editTodo = async (id: string, updatedData: Todo) => {
-    const { error } = await supabase
-      .from("todos")
-      .update(updatedData)
-      .eq("id", id);
-    if (error) {
-      console.error("Error updating todo:", error);
-      return;
-    }
-
-    setTodosList((prev) => prev.map((t) => (t.id === id ? updatedData : t)));
+    if (!user) return;
+    await fetch("/api/todos", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...updatedData, updatedBy: user.id }),
+    });
+    setTodosList((prev) => prev.map((t) => (t.id === id ? { ...t, ...updatedData } : t)));
   };
 
   const deleteTodo = async (id: string) => {
-    const { error } = await supabase.from("todos").delete().eq("id", id);
-    if (error) {
-      console.error("Error deleting todo:", error);
-      return;
-    }
-
+    if (!user) return;
+    await fetch("/api/todos", {
+      method: "DELETE",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id, deletedBy: user.id }),
+    });
     setTodosList((prev) => prev.filter((t) => t.id !== id));
   };
 

@@ -1,9 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { Edit, Trash2 } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { Edit, Trash2 } from "lucide-react";
+
 import { Button } from "@/components/ui/button";
+import { useTodos } from "@/context/TodosContext";
 import {
   AlertDialog,
   AlertDialogTrigger,
@@ -15,7 +17,6 @@ import {
   AlertDialogCancel,
   AlertDialogAction,
 } from "@/components/ui/alert-dialog";
-import { useTodos } from "@/context/TodosContext";
 
 interface ITodoActionsProps {
   todoId: string;

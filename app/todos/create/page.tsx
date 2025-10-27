@@ -1,11 +1,12 @@
 "use client";
 
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
+
+import Todo from "@/types/todo";
 import TodoForm from "@/components/TodoForm";
 import { useAuth } from "@/context/AuthContext";
 import { useTodos } from "@/context/TodosContext";
-import Todo from "@/types/todo";
-import { useRouter } from "next/navigation";
-import { useEffect } from "react";
 
 export default function CreateTodo() {
   const { user } = useAuth();
@@ -21,7 +22,8 @@ export default function CreateTodo() {
     if (!user) {
       router.push("/auth");
     }
-  }, [user, router]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user]);
 
   return (
     <main className="mx-auto mt-8 max-w-2xl px-4">

@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
-import { AuthProvider } from "@/context/AuthContext";
-import { TodosProvider } from "@/context/TodosContext";
+
+import "@/app/globals.css";
 import Header from "@/components/Header";
 import { Toaster } from "@/components/ui/sonner";
-import "@/app/globals.css";
+import { AuthProvider } from "@/context/AuthContext";
+import { TodosProvider } from "@/context/TodosContext";
 
 const poppins = Poppins({
   weight: "400",

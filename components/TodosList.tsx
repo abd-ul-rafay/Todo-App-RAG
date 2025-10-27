@@ -1,11 +1,12 @@
 "use client";
 
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
+
+import Loading from "@/components/Loading";
 import TodoItem from "@/components/TodoItem";
 import { useAuth } from "@/context/AuthContext";
 import { useTodos } from "@/context/TodosContext";
-import { Loader2 } from "lucide-react";
-import { useRouter } from "next/navigation";
-import { useEffect } from "react";
 
 export default function TodosList() {
   const { user } = useAuth();
@@ -16,15 +17,12 @@ export default function TodosList() {
     if (!user) {
       router.push("/auth");
     }
-  }, [user, router]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user]);
+
 
   if (loading) {
-    return (
-      <div className="flex justify-center items-center mt-16">
-        <Loader2 className="w-6 h-6 animate-spin text-white/70" />
-        <p className="ml-2 text-white/70">Loading todos...</p>
-      </div>
-    );
+    return <Loading message="Loading todos..." />;
   }
 
   return (

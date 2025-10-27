@@ -1,12 +1,14 @@
 "use client";
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import Todo from "@/types/todo";
-import TodoActions from "@/components/TodoActions";
-import { cn } from "@/lib/utils";
+import moment from "moment";
 import { CheckCircle2, Circle } from "lucide-react";
-import { useTodos } from "@/context/TodosContext";
+
+import Todo from "@/types/todo";
+import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { useTodos } from "@/context/TodosContext";
+import TodoActions from "@/components/TodoActions";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 interface ITodoItemProps {
   todo: Todo;
@@ -54,7 +56,7 @@ export default function TodoItem({ todo }: ITodoItemProps) {
           </div>
 
           <p className="text-xs text-white/60">
-            {new Date(todo.createdAt!).toLocaleString()}
+            {moment(todo.createdAt).fromNow()}
           </p>
         </div>
       </CardHeader>
