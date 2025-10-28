@@ -7,8 +7,8 @@ import { cn } from "@/lib/utils";
 import { useAuth } from "@/context/AuthContext";
 
 export default function Header() {
-  const pathname = usePathname();
   const { user } = useAuth();
+  const pathname = usePathname();
 
   const navLinks = [
     { name: "Home", href: "/" },

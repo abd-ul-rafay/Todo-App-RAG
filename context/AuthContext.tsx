@@ -2,8 +2,8 @@
 
 import { createContext, useContext, useEffect, useState } from "react";
 
-import { User, UserMetadata } from "@supabase/supabase-js";
 import { supabase } from "@/db/supabase";
+import { User, UserMetadata } from "@supabase/supabase-js";
 
 type AuthContextType = {
   user: User | null;

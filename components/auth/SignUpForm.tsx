@@ -22,19 +22,24 @@ export function SignUpForm() {
   const [isLoading, setIsLoading] = useState(false);
   const { signUp } = useAuth();
 
-  const form = useForm<SignUpData>({
+  const { 
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors }
+  } = useForm<SignUpData>({
     resolver: zodResolver(signUpSchema),
     defaultValues: { name: "", email: "", password: "", confirmPassword: "" },
   });
 
-  const handleSubmit = async (data: SignUpData) => {
+  const onSubmit = async (data: SignUpData) => {
     setIsLoading(true);
     try {
       await signUp(data.email, data.password, { name: data.name });
       toast("Check your email", {
         description: "Verify your account to log in.",
       });
-      form.reset();
+      reset();
     } catch (error) {
       toast("Error", {
         description:
@@ -46,17 +51,17 @@ export function SignUpForm() {
   };
 
   return (
-    <form onSubmit={form.handleSubmit(handleSubmit)} className="space-y-4">
+    <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
       <FieldGroup>
         <Field className="mb-2">
           <FieldLabel htmlFor="name">Name</FieldLabel>
           <Input
             id="name"
-            {...form.register("name")}
+            {...register("name")}
             placeholder="Your name"
             autoComplete="off"
           />
-          <FieldError errors={[form.formState.errors.name]} />
+          <FieldError errors={[errors.name]} />
         </Field>
 
         <Field className="mb-2">
@@ -64,11 +69,11 @@ export function SignUpForm() {
           <Input
             id="email"
             type="email"
-            {...form.register("email")}
+            {...register("email")}
             placeholder="you@example.com"
             autoComplete="email"
           />
-          <FieldError errors={[form.formState.errors.email]} />
+          <FieldError errors={[errors.email]} />
         </Field>
 
         <Field className="mb-2">
@@ -76,11 +81,11 @@ export function SignUpForm() {
           <Input
             id="password"
             type="password"
-            {...form.register("password")}
+            {...register("password")}
             placeholder="Enter password"
             autoComplete="new-password"
           />
-          <FieldError errors={[form.formState.errors.password]} />
+          <FieldError errors={[errors.password]} />
         </Field>
 
         <Field className="mb-2">
@@ -88,11 +93,11 @@ export function SignUpForm() {
           <Input
             id="confirmPassword"
             type="password"
-            {...form.register("confirmPassword")}
+            {...register("confirmPassword")}
             placeholder="Confirm password"
             autoComplete="new-password"
           />
-          <FieldError errors={[form.formState.errors.confirmPassword]} />
+          <FieldError errors={[errors.confirmPassword]} />
         </Field>
 
         <Button

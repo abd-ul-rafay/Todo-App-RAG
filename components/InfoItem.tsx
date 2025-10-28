@@ -1,10 +1,10 @@
-interface IProfileInfoItemProps {
+interface IInfoItemProps {
   label: string;
   value?: string | null;
   small?: boolean;
 }
 
-export function ProfileInfoItem({ label, value, small }: IProfileInfoItemProps) {
+export function InfoItem({ label, value, small }: IInfoItemProps) {
   if (!value) return null;
 
   return (

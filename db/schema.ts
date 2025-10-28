@@ -18,4 +18,5 @@ export const todos = pgTable("todos", {
   updatedBy: uuid("updated_by"),
   deletedBy: uuid("deleted_by"),
   isDeleted: boolean("is_deleted").default(false).notNull(),
+  status: varchar("status")
 });

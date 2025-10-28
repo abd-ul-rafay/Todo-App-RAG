@@ -1,7 +1,7 @@
 import moment from "moment";
 import { v4 as uuidv4 } from "uuid";
-import { and, eq } from "drizzle-orm";
 import { NextResponse } from "next/server";
+import { and, desc, eq } from "drizzle-orm";
 
 import { todos } from "@/db/schema";
 import { db } from "@/db/drizzleClient";
@@ -18,7 +18,7 @@ export async function GET(req: Request) {
     .select()
     .from(todos)
     .where(and(eq(todos.createdBy, createdBy), eq(todos.isDeleted, false)))
-    .orderBy(todos.createdAt);
+    .orderBy(desc(todos.createdAt));
 
   return NextResponse.json({ data });
 }

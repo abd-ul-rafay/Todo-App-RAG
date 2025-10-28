@@ -14,7 +14,7 @@ const poppins = Poppins({
 
 export const metadata: Metadata = {
   title: "Todo App",
-  description: "Build using Next.js and used local storage",
+  description: "Build using Next.js and Supabase",
 };
 
 export default function RootLayout({

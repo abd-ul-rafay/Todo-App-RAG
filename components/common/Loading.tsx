@@ -10,7 +10,10 @@ interface ILoadingProps {
   className?: string;
 }
 
-export default function Loading({ message = "Loading...", className }: ILoadingProps) {
+export default function Loading({
+  message = "Loading...",
+  className,
+}: ILoadingProps) {
   return (
     <div
       className={cn(

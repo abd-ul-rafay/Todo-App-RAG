@@ -4,10 +4,10 @@ import moment from "moment";
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 
-import Loading from "@/components/Loading";
 import { useAuth } from "@/context/AuthContext";
 import { Button } from "@/components/ui/button";
-import { ProfileInfoItem } from "@/components/ProfileInfoItem";
+import { InfoItem } from "@/components/InfoItem";
+import Loading from "@/components/common/Loading";
 import {
   Card,
   CardHeader,
@@ -17,17 +17,17 @@ import {
 } from "@/components/ui/card";
 
 export default function Profile() {
-  const { user, signOut } = useAuth();
   const router = useRouter();
+  const { user, loading, signOut } = useAuth();
 
   useEffect(() => {
-    if (!user) router.push("/auth");
+    if (!loading && !user) router.push("/auth");
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [user]);
+  }, [user, loading]);
 
-  if (!user) {
-    return <Loading />
-  };
+  if (loading || !user) {
+    return <Loading message="Loading user..." />;
+  }
 
   return (
     <main className="mx-auto mt-8 max-w-2xl px-4">
@@ -37,12 +37,12 @@ export default function Profile() {
         </CardHeader>
 
         <CardContent className="space-y-3">
-          <ProfileInfoItem label="Name" value={user.user_metadata?.name} />
-          <ProfileInfoItem label="Email" value={user.email} />
-          <ProfileInfoItem label="User ID" value={user.id} small />
-          <ProfileInfoItem
+          <InfoItem label="Name" value={user?.user_metadata?.name} />
+          <InfoItem label="Email" value={user?.email} />
+          <InfoItem label="User ID" value={user?.id} small />
+          <InfoItem
             label="Account Created"
-            value={moment(user.created_at).format("MMM D, YYYY, h:mm A")}
+            value={moment(user?.created_at).format("MMM D, YYYY, h:mm A")}
           />
         </CardContent>
 

@@ -2,9 +2,11 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
+
 import { useAuth } from "@/context/AuthContext";
-import { SignInForm } from "@/components/SignInForm";
-import { SignUpForm } from "@/components/SignUpForm";
+import Loading from "@/components/common/Loading";
+import { SignInForm } from "@/components/auth/SignInForm";
+import { SignUpForm } from "@/components/auth/SignUpForm";
 import {
   Card,
   CardHeader,
@@ -14,14 +16,18 @@ import {
 } from "@/components/ui/card";
 
 export default function AuthPage() {
-  const [isSignUp, setIsSignUp] = useState(false);
-  const { user } = useAuth();
   const router = useRouter();
+  const { user, loading } = useAuth();
+  const [isSignUp, setIsSignUp] = useState(false);
 
   useEffect(() => {
-    if (user) router.push("/");
+    if (!loading && user) router.push("/");
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [user]);
+  }, [user, loading]);
+
+  if (loading || (!loading && user)) {
+    return <Loading />;
+  }
 
   return (
     <main className="mx-auto mt-10 max-w-md px-4">
@@ -33,7 +39,7 @@ export default function AuthPage() {
         </CardHeader>
 
         <CardContent>{isSignUp ? <SignUpForm /> : <SignInForm />}</CardContent>
-
+        
         <CardFooter className="flex justify-center">
           <p className="text-sm text-center text-white/70">
             {isSignUp ? "Already have an account?" : "Don’t have an account?"}{" "}

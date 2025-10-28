@@ -4,14 +4,14 @@ import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 
 import Todo from "@/types/todo";
-import TodoForm from "@/components/TodoForm";
 import { useAuth } from "@/context/AuthContext";
+import TodoForm from "@/components/todo/TodoForm";
 import { useTodos } from "@/context/TodosContext";
 
 export default function CreateTodo() {
+  const router = useRouter();
   const { user } = useAuth();
   const { addTodo } = useTodos();
-  const router = useRouter();
 
   const handleCreateTodo = (data: Todo) => {
     addTodo(data);

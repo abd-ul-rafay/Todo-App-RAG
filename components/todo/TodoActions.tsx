@@ -8,14 +8,14 @@ import { Button } from "@/components/ui/button";
 import { useTodos } from "@/context/TodosContext";
 import {
   AlertDialog,
-  AlertDialogTrigger,
-  AlertDialogContent,
-  AlertDialogHeader,
   AlertDialogTitle,
-  AlertDialogDescription,
+  AlertDialogHeader,
   AlertDialogFooter,
   AlertDialogCancel,
   AlertDialogAction,
+  AlertDialogTrigger,
+  AlertDialogContent,
+  AlertDialogDescription,
 } from "@/components/ui/alert-dialog";
 
 interface ITodoActionsProps {
@@ -39,7 +39,12 @@ export default function TodoActions({ todoId, completed }: ITodoActionsProps) {
 
   return (
     <div className="flex gap-2">
-      <Button size="sm" variant="outline" disabled={completed} onClick={handleEdit}>
+      <Button
+        size="sm"
+        variant="outline"
+        disabled={completed}
+        onClick={handleEdit}
+      >
         <Edit className="w-4 h-4 mr-1" /> Edit
       </Button>
 

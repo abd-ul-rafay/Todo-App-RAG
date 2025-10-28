@@ -7,7 +7,7 @@ import Todo from "@/types/todo";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { useTodos } from "@/context/TodosContext";
-import TodoActions from "@/components/TodoActions";
+import TodoActions from "@/components/todo/TodoActions";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 interface ITodoItemProps {

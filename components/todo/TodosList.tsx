@@ -3,25 +3,28 @@
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 
-import Loading from "@/components/Loading";
-import TodoItem from "@/components/TodoItem";
 import { useAuth } from "@/context/AuthContext";
 import { useTodos } from "@/context/TodosContext";
+import Loading from "@/components/common/Loading";
+import TodoItem from "@/components/todo/TodoItem";
 
 export default function TodosList() {
-  const { user } = useAuth();
-  const { todos, loading } = useTodos();
   const router = useRouter();
+  const { user, loading: userLoading } = useAuth();
+  const { todos, loading: todosLoading } = useTodos();
 
   useEffect(() => {
-    if (!user) {
+    if (!userLoading && !user) {
       router.push("/auth");
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [user]);
+  }, [user, userLoading]);
 
+  if (userLoading || !user) {
+    return <Loading message="Loading user..." />;
+  }
 
-  if (loading) {
+  if (todosLoading) {
     return <Loading message="Loading todos..." />;
   }
 

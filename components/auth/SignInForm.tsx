@@ -19,15 +19,19 @@ import {
 } from "@/components/ui/field";
 
 export function SignInForm() {
-  const [isLoading, setIsLoading] = useState(false);
   const { signIn } = useAuth();
+  const [isLoading, setIsLoading] = useState(false);
 
-  const form = useForm<SignInData>({
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<SignInData>({
     resolver: zodResolver(signInSchema),
     defaultValues: { email: "", password: "" },
   });
 
-  const handleSubmit = async (data: SignInData) => {
+  const onSubmit = async (data: SignInData) => {
     setIsLoading(true);
     try {
       await signIn(data.email, data.password);
@@ -43,18 +47,18 @@ export function SignInForm() {
   };
 
   return (
-    <form onSubmit={form.handleSubmit(handleSubmit)} className="space-y-4">
+    <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
       <FieldGroup>
         <Field className="mb-2">
           <FieldLabel htmlFor="email">Email</FieldLabel>
           <Input
             id="email"
             type="email"
-            {...form.register("email")}
+            {...register("email")}
             placeholder="you@example.com"
             autoComplete="email"
           />
-          <FieldError errors={[form.formState.errors.email]} />
+          <FieldError errors={[errors.email]} />
         </Field>
 
         <Field className="mb-2">
@@ -62,11 +66,11 @@ export function SignInForm() {
           <Input
             id="password"
             type="password"
-            {...form.register("password")}
+            {...register("password")}
             placeholder="Enter password"
             autoComplete="current-password"
           />
-          <FieldError errors={[form.formState.errors.password]} />
+          <FieldError errors={[errors.password]} />
         </Field>
 
         <Button

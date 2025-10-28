@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { v4 as uuidv4 } from "uuid";
+import { useEffect, useState } from "react";
+
 import Todo from "@/types/todo";
 import { useAuth } from "@/context/AuthContext";
 
@@ -13,7 +14,6 @@ const useSupabaseTodos = () => {
   useEffect(() => {
     if (!user) {
       setTodosList([]);
-      setLoading(false);
       return;
     }
 

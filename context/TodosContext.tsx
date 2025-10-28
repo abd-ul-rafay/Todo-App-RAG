@@ -2,8 +2,8 @@
 
 import { createContext, useContext } from "react";
 
-import useSupabaseTodos from "@/hooks/useSupabaseTodos";
 import Todo from "@/types/todo";
+import useSupabaseTodos from "@/hooks/useSupabaseTodos";
 
 type TodosContextType = {
   todos: Todo[];
