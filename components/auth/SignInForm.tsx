@@ -2,7 +2,6 @@
 
 import { toast } from "sonner";
 import { useState } from "react";
-import { Loader2 } from "lucide-react";
 import { useForm } from "react-hook-form";
 
 import { SignInData } from "@/types/auth";
@@ -35,7 +34,6 @@ export function SignInForm() {
     setIsLoading(true);
     try {
       await signIn(data.email, data.password);
-      toast("Welcome back", { description: "Logged in successfully." });
     } catch (error) {
       toast("Error", {
         description:
@@ -75,10 +73,9 @@ export function SignInForm() {
 
         <Button
           type="submit"
-          disabled={isLoading}
+          isLoading={isLoading}
           className="w-full mt-2 flex items-center justify-center gap-2"
         >
-          {isLoading && <Loader2 className="w-4 h-4 animate-spin" />}
           Sign In
         </Button>
       </FieldGroup>

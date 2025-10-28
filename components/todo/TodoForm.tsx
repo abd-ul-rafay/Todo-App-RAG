@@ -3,6 +3,7 @@
 import moment from "moment";
 import * as React from "react";
 import { v4 as uuidv4 } from "uuid";
+import { useRouter } from "next/navigation";
 import { Controller, useForm, SubmitHandler } from "react-hook-form";
 
 import Todo, { BaseTodo } from "@/types/todo";
@@ -28,12 +29,23 @@ import {
 interface ITodoFormProps {
   defaultValues?: Partial<Todo>;
   onSubmit: (data: Todo) => void;
+  isEditing?: boolean;
 }
 
-export default function TodoForm({ defaultValues, onSubmit }: ITodoFormProps) {
+export default function TodoForm({
+  defaultValues,
+  onSubmit,
+  isEditing = false,
+}: ITodoFormProps) {
+  const router = useRouter();
   const { user } = useAuth();
 
-  const form = useForm<BaseTodo>({
+  const {
+    handleSubmit,
+    control,
+    reset,
+    formState: { isDirty },
+  } = useForm<BaseTodo>({
     resolver: zodResolver(todoSchema),
     defaultValues: {
       title: "",
@@ -44,7 +56,6 @@ export default function TodoForm({ defaultValues, onSubmit }: ITodoFormProps) {
 
   const handleFormSubmit: SubmitHandler<BaseTodo> = (data) => {
     if (!user) {
-      console.error("User not logged in");
       return;
     }
 
@@ -68,11 +79,11 @@ export default function TodoForm({ defaultValues, onSubmit }: ITodoFormProps) {
   return (
     <Card className="w-full mt-4">
       <CardContent>
-        <form id="todo-form" onSubmit={form.handleSubmit(handleFormSubmit)}>
+        <form id="todo-form" onSubmit={handleSubmit(handleFormSubmit)}>
           <FieldGroup>
             <Controller
               name="title"
-              control={form.control}
+              control={control}
               render={({ field, fieldState }) => (
                 <Field data-invalid={fieldState.invalid}>
                   <FieldLabel htmlFor="title">Title*</FieldLabel>
@@ -91,7 +102,7 @@ export default function TodoForm({ defaultValues, onSubmit }: ITodoFormProps) {
             />
             <Controller
               name="description"
-              control={form.control}
+              control={control}
               render={({ field, fieldState }) => (
                 <Field data-invalid={fieldState.invalid}>
                   <FieldLabel htmlFor="description">Description</FieldLabel>
@@ -102,6 +113,7 @@ export default function TodoForm({ defaultValues, onSubmit }: ITodoFormProps) {
                       placeholder="Todo description (optional)"
                       rows={4}
                       className="min-h-24 resize-none"
+                      maxLength={200}
                     />
                     <InputGroupAddon align="block-end">
                       <InputGroupText className="tabular-nums">
@@ -119,11 +131,21 @@ export default function TodoForm({ defaultValues, onSubmit }: ITodoFormProps) {
               <Button
                 type="button"
                 variant="outline"
-                onClick={() => form.reset()}
+                onClick={() => {
+                  if (isEditing) {
+                    router.back();
+                  } else {
+                    reset();
+                  }
+                }}
               >
-                Reset
+                {isEditing ? "Cancel" : "Reset"}
               </Button>
-              <Button type="submit" form="todo-form">
+              <Button
+                type="submit"
+                form="todo-form"
+                disabled={isEditing && !isDirty}
+              >
                 Submit
               </Button>
             </div>

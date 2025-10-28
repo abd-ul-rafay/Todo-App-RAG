@@ -1,16 +1,15 @@
 interface IInfoItemProps {
   label: string;
   value?: string | null;
-  small?: boolean;
 }
 
-export function InfoItem({ label, value, small }: IInfoItemProps) {
+export function InfoItem({ label, value }: IInfoItemProps) {
   if (!value) return null;
 
   return (
     <div>
       <p className="text-sm text-white/50">{label}</p>
-      <p className={small ? "text-xs break-all" : "text-base"}>{value}</p>
+      <p className={"text-sm md:text-base break-all"}>{value}</p>
     </div>
   );
 }

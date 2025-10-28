@@ -1,9 +1,8 @@
 "use client";
 
 import { toast } from "sonner";
-import { useState } from "react";
-import { Loader2 } from "lucide-react";
 import { useForm } from "react-hook-form";
+import { Dispatch, SetStateAction, useState } from "react";
 
 import { SignUpData } from "@/types/auth";
 import { Input } from "@/components/ui/input";
@@ -18,15 +17,19 @@ import {
   FieldGroup,
 } from "@/components/ui/field";
 
-export function SignUpForm() {
-  const [isLoading, setIsLoading] = useState(false);
-  const { signUp } = useAuth();
+interface ISignUpFormProps {
+  setIsSignUp: Dispatch<SetStateAction<boolean>>;
+}
 
-  const { 
+export function SignUpForm({ setIsSignUp }: ISignUpFormProps) {
+  const { signUp } = useAuth();
+  const [isLoading, setIsLoading] = useState(false);
+
+  const {
     register,
     handleSubmit,
     reset,
-    formState: { errors }
+    formState: { errors },
   } = useForm<SignUpData>({
     resolver: zodResolver(signUpSchema),
     defaultValues: { name: "", email: "", password: "", confirmPassword: "" },
@@ -40,6 +43,7 @@ export function SignUpForm() {
         description: "Verify your account to log in.",
       });
       reset();
+      setIsSignUp(false);
     } catch (error) {
       toast("Error", {
         description:
@@ -102,10 +106,9 @@ export function SignUpForm() {
 
         <Button
           type="submit"
-          disabled={isLoading}
+          isLoading={isLoading}
           className="w-full mt-2 flex items-center justify-center gap-2"
         >
-          {isLoading && <Loader2 className="w-4 h-4 animate-spin" />}
           Create Account
         </Button>
       </FieldGroup>

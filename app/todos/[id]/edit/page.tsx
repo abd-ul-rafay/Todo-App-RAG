@@ -25,7 +25,7 @@ export default function EditTodo() {
   return (
     <main className="mx-auto mt-8 max-w-2xl px-4">
       <h1 className="text-xl font-semibold">Edit Todo</h1>
-      <TodoForm defaultValues={todo} onSubmit={handleSubmit} />
+      <TodoForm defaultValues={todo} onSubmit={handleSubmit} isEditing />
     </main>
   );
 }

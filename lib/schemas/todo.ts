@@ -9,7 +9,7 @@ export const todoSchema = z.object({
   description: z
     .string()
     .trim()
-    .max(500, "Description can't be longer than 500 characters")
+    .max(200, "Description can't be longer than 200 characters")
     .default("")
     .optional(),
 });

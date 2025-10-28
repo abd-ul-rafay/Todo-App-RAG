@@ -1,7 +1,8 @@
 "use client";
 
 import moment from "moment";
-import { useEffect } from "react";
+import { LogOut, UserPen } from "lucide-react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 
 import { useAuth } from "@/context/AuthContext";
@@ -15,10 +16,22 @@ import {
   CardContent,
   CardFooter,
 } from "@/components/ui/card";
+import {
+  AlertDialog,
+  AlertDialogTitle,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTrigger,
+  AlertDialogDescription,
+} from "@/components/ui/alert-dialog";
 
 export default function Profile() {
   const router = useRouter();
   const { user, loading, signOut } = useAuth();
+  const [modelOpen, setModelOpen] = useState(false);
 
   useEffect(() => {
     if (!loading && !user) router.push("/auth");
@@ -32,14 +45,16 @@ export default function Profile() {
   return (
     <main className="mx-auto mt-8 max-w-2xl px-4">
       <Card className="hover:bg-white/5 transition border border-white/10 shadow-md">
-        <CardHeader>
+        <CardHeader className="flex items-center justify-between">
           <CardTitle className="text-xl font-semibold">Your Profile</CardTitle>
+          <Button variant="ghost" size="icon" className="p-0">
+            <UserPen />
+          </Button>
         </CardHeader>
 
         <CardContent className="space-y-3">
           <InfoItem label="Name" value={user?.user_metadata?.name} />
           <InfoItem label="Email" value={user?.email} />
-          <InfoItem label="User ID" value={user?.id} small />
           <InfoItem
             label="Account Created"
             value={moment(user?.created_at).format("MMM D, YYYY, h:mm A")}
@@ -47,9 +62,28 @@ export default function Profile() {
         </CardContent>
 
         <CardFooter className="pt-4">
-          <Button variant="destructive" className="w-full" onClick={signOut}>
-            Sign Out
-          </Button>
+          <AlertDialog open={modelOpen} onOpenChange={setModelOpen}>
+            <AlertDialogTrigger asChild>
+              <Button className="w-full" variant="destructive">
+                <LogOut className="w-4 h-4 mr-1" /> Sign Out
+              </Button>
+            </AlertDialogTrigger>
+            <AlertDialogContent>
+              <AlertDialogHeader>
+                <AlertDialogTitle>Sign Out?</AlertDialogTitle>
+                <AlertDialogDescription>
+                  You will be signed out of your account. Are you sure you want
+                  to continue?
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                <AlertDialogAction onClick={signOut}>
+                  Yes, sign out
+                </AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
         </CardFooter>
       </Card>
     </main>

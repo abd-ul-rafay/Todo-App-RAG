@@ -1,6 +1,7 @@
 "use client";
 
 import moment from "moment";
+import { useState } from "react";
 import { CheckCircle2, Circle } from "lucide-react";
 
 import Todo from "@/types/todo";
@@ -16,9 +17,12 @@ interface ITodoItemProps {
 
 export default function TodoItem({ todo }: ITodoItemProps) {
   const { editTodo } = useTodos();
+  const [editLoading, setEditLoading] = useState(false);
 
-  const toggleDone = () => {
-    editTodo(todo.id!, { ...todo, completed: !todo.completed });
+  const toggleCompleted = async () => {
+    setEditLoading(true);
+    await editTodo(todo.id!, { ...todo, completed: !todo.completed });
+    setEditLoading(false);
   };
 
   return (
@@ -34,20 +38,22 @@ export default function TodoItem({ todo }: ITodoItemProps) {
             <Button
               variant="ghost"
               size="icon"
-              onClick={toggleDone}
-              className="h-auto w-auto p-0 hover:bg-transparent focus-visible:ring-0"
+              onClick={toggleCompleted}
+              isLoading={editLoading}
+              className="h-auto w-auto p-0 cursor-pointer"
               aria-label={todo.completed ? "Mark as undone" : "Mark as done"}
             >
-              {todo.completed ? (
-                <CheckCircle2 className="w-5 h-5 text-green-500" />
-              ) : (
-                <Circle className="w-5 h-5 text-muted-foreground" />
-              )}
+              {!editLoading &&
+                (todo.completed ? (
+                  <CheckCircle2 className="text-green-500" />
+                ) : (
+                  <Circle className="w-5 h-5 text-muted-foreground" />
+                ))}
             </Button>
 
             <CardTitle
               className={cn(
-                "text-base font-medium",
+                "text-base font-medium transition-colors",
                 todo.completed && "line-through text-muted-foreground"
               )}
             >

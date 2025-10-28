@@ -38,11 +38,13 @@ export default function AuthPage() {
           </CardTitle>
         </CardHeader>
 
-        <CardContent>{isSignUp ? <SignUpForm /> : <SignInForm />}</CardContent>
-        
+        <CardContent>
+          {isSignUp ? <SignUpForm setIsSignUp={setIsSignUp} /> : <SignInForm />}
+        </CardContent>
+
         <CardFooter className="flex justify-center">
           <p className="text-sm text-center text-white/70">
-            {isSignUp ? "Already have an account?" : "Don’t have an account?"}{" "}
+            {isSignUp ? "Already have an account? " : "Don’t have an account? "}
             <button
               type="button"
               className="text-white hover:underline ml-1 cursor-pointer"

@@ -26,7 +26,7 @@ interface ITodoActionsProps {
 export default function TodoActions({ todoId, completed }: ITodoActionsProps) {
   const router = useRouter();
   const { deleteTodo } = useTodos();
-  const [open, setOpen] = useState(false);
+  const [modelOpen, setModelOpen] = useState(false);
 
   const handleEdit = () => {
     router.push(`/todos/${todoId}/edit`);
@@ -34,7 +34,7 @@ export default function TodoActions({ todoId, completed }: ITodoActionsProps) {
 
   const handleDelete = () => {
     deleteTodo(todoId);
-    setOpen(false);
+    setModelOpen(false);
   };
 
   return (
@@ -48,7 +48,7 @@ export default function TodoActions({ todoId, completed }: ITodoActionsProps) {
         <Edit className="w-4 h-4 mr-1" /> Edit
       </Button>
 
-      <AlertDialog open={open} onOpenChange={setOpen}>
+      <AlertDialog open={modelOpen} onOpenChange={setModelOpen}>
         <AlertDialogTrigger asChild>
           <Button size="sm" variant="destructive">
             <Trash2 className="w-4 h-4 mr-1" /> Delete
