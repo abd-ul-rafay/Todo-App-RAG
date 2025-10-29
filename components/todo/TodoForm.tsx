@@ -1,12 +1,17 @@
 "use client";
 
+import moment from "moment";
 import * as React from "react";
-import { Controller, useForm, SubmitHandler } from "react-hook-form";
-import Todo from "@/types/todo";
 import { v4 as uuidv4 } from "uuid";
-import { zodResolver } from "@hookform/resolvers/zod";
+import { useRouter } from "next/navigation";
+import { Controller, useForm, SubmitHandler } from "react-hook-form";
+
+import Todo, { BaseTodo } from "@/types/todo";
+import { Input } from "@/components/ui/input";
 import { todoSchema } from "@/lib/schemas/todo";
 import { Button } from "@/components/ui/button";
+import { useAuth } from "@/context/AuthContext";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { Card, CardContent } from "@/components/ui/card";
 import {
   Field,
@@ -14,21 +19,33 @@ import {
   FieldError,
   FieldGroup,
 } from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
 import {
   InputGroup,
-  InputGroupTextarea,
-  InputGroupAddon,
   InputGroupText,
+  InputGroupAddon,
+  InputGroupTextarea,
 } from "@/components/ui/input-group";
 
 interface ITodoFormProps {
   defaultValues?: Partial<Todo>;
-  onSubmit: (data: Todo) => void;
+  onSubmit: (data: Todo) => Promise<void>;
+  isEditing?: boolean;
 }
 
-export default function TodoForm({ defaultValues, onSubmit }: ITodoFormProps) {
-  const form = useForm<Todo>({
+export default function TodoForm({
+  defaultValues,
+  onSubmit,
+  isEditing = false,
+}: ITodoFormProps) {
+  const router = useRouter();
+  const { user } = useAuth();
+
+  const {
+    handleSubmit,
+    control,
+    formState: { isDirty, isSubmitting },
+    reset,
+  } = useForm<BaseTodo>({
     resolver: zodResolver(todoSchema),
     defaultValues: {
       title: "",
@@ -37,26 +54,36 @@ export default function TodoForm({ defaultValues, onSubmit }: ITodoFormProps) {
     },
   });
 
-  const handleFormSubmit: SubmitHandler<Todo> = (data) => {
+  const handleFormSubmit: SubmitHandler<BaseTodo> = async (data) => {
+    if (!user) {
+      return;
+    }
+
     const todoData: Todo = {
-      id: data.id || defaultValues?.id || uuidv4(),
+      id: defaultValues?.id || uuidv4(),
       title: data.title,
       description: data.description || "",
-      isDone: data.isDone || false,
-      date: data.date || defaultValues?.date || new Date(),
+      completed: defaultValues?.completed ?? false,
+      createdAt: defaultValues?.createdAt || moment().toISOString(),
+      updatedAt: defaultValues?.updatedAt,
+      deletedAt: defaultValues?.deletedAt,
+      createdBy: defaultValues?.createdBy || user.id,
+      updatedBy: defaultValues?.updatedBy,
+      deletedBy: defaultValues?.deletedBy,
+      isDeleted: defaultValues?.isDeleted ?? false,
     };
 
-    onSubmit(todoData);
+    await onSubmit(todoData);
   };
 
   return (
     <Card className="w-full mt-4">
       <CardContent>
-        <form id="todo-form" onSubmit={form.handleSubmit(handleFormSubmit)}>
+        <form id="todo-form" onSubmit={handleSubmit(handleFormSubmit)}>
           <FieldGroup>
             <Controller
               name="title"
-              control={form.control}
+              control={control}
               render={({ field, fieldState }) => (
                 <Field data-invalid={fieldState.invalid}>
                   <FieldLabel htmlFor="title">Title*</FieldLabel>
@@ -75,7 +102,7 @@ export default function TodoForm({ defaultValues, onSubmit }: ITodoFormProps) {
             />
             <Controller
               name="description"
-              control={form.control}
+              control={control}
               render={({ field, fieldState }) => (
                 <Field data-invalid={fieldState.invalid}>
                   <FieldLabel htmlFor="description">Description</FieldLabel>
@@ -86,6 +113,7 @@ export default function TodoForm({ defaultValues, onSubmit }: ITodoFormProps) {
                       placeholder="Todo description (optional)"
                       rows={4}
                       className="min-h-24 resize-none"
+                      maxLength={200}
                     />
                     <InputGroupAddon align="block-end">
                       <InputGroupText className="tabular-nums">
@@ -103,11 +131,22 @@ export default function TodoForm({ defaultValues, onSubmit }: ITodoFormProps) {
               <Button
                 type="button"
                 variant="outline"
-                onClick={() => form.reset()}
+                onClick={() => {
+                  if (isEditing) {
+                    router.push("/");
+                  } else {
+                    reset();
+                  }
+                }}
               >
-                Reset
+                {isEditing ? "Cancel" : "Reset"}
               </Button>
-              <Button type="submit" form="todo-form">
+              <Button
+                type="submit"
+                form="todo-form"
+                isLoading={isSubmitting}
+                disabled={isEditing && !isDirty}
+              >
                 Submit
               </Button>
             </div>

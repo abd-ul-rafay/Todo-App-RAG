@@ -1,48 +1,54 @@
 "use client";
 
 import { useState } from "react";
-import { Edit, Trash2 } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { Edit, Trash2 } from "lucide-react";
+
 import { Button } from "@/components/ui/button";
+import { useTodos } from "@/context/TodosContext";
 import {
   AlertDialog,
-  AlertDialogTrigger,
-  AlertDialogContent,
-  AlertDialogHeader,
   AlertDialogTitle,
-  AlertDialogDescription,
+  AlertDialogHeader,
   AlertDialogFooter,
   AlertDialogCancel,
   AlertDialogAction,
+  AlertDialogTrigger,
+  AlertDialogContent,
+  AlertDialogDescription,
 } from "@/components/ui/alert-dialog";
-import { useTodos } from "@/context/TodosContext";
 
 interface ITodoActionsProps {
   todoId: string;
-  isDone: boolean;
+  completed: boolean;
 }
 
-export default function TodoActions({ todoId, isDone }: ITodoActionsProps) {
+export default function TodoActions({ todoId, completed }: ITodoActionsProps) {
   const router = useRouter();
   const { deleteTodo } = useTodos();
-  const [open, setOpen] = useState(false);
+  const [modelOpen, setModelOpen] = useState(false);
 
   const handleEdit = () => {
     router.push(`/todos/${todoId}/edit`);
   };
 
-  const handleDelete = () => {
-    deleteTodo(todoId);
-    setOpen(false);
+  const handleDelete = async () => {
+    await deleteTodo(todoId);
+    setModelOpen(false);
   };
 
   return (
     <div className="flex gap-2">
-      <Button size="sm" variant="outline" disabled={isDone} onClick={handleEdit}>
+      <Button
+        size="sm"
+        variant="outline"
+        disabled={completed}
+        onClick={handleEdit}
+      >
         <Edit className="w-4 h-4 mr-1" /> Edit
       </Button>
 
-      <AlertDialog open={open} onOpenChange={setOpen}>
+      <AlertDialog open={modelOpen} onOpenChange={setModelOpen}>
         <AlertDialogTrigger asChild>
           <Button size="sm" variant="destructive">
             <Trash2 className="w-4 h-4 mr-1" /> Delete

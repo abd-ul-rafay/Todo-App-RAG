@@ -1,5 +1,5 @@
-import CreateButton from "@/components/CreateButton";
-import TodosList from "@/components/TodosList";
+import TodosList from "@/components/todo/TodosList";
+import CreateButton from "@/components/todo/CreateButton";
 
 export default function Home() {
   return (

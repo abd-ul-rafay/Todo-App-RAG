@@ -1,61 +1,63 @@
 # Todo App
 
-A simple and elegant **Todo App** built with **Next.js**, using **localStorage** for data persistence.
-It allows users to add, edit, delete, and mark todos as done — with smooth UI components powered by **shadcn/ui** and **Tailwind CSS**.
-Form handling is implemented using **React Hook Form** and **Zod** for validation.
-
----
+A **Todo App** built with **Next.js**, integrated with **Supabase** for backend services and **Drizzle ORM** for database management.  
+It allows users to add, edit, delete, and mark todos as done, with authentication and persistent cloud data.  
+The UI is built using **shadcn/ui** and **Tailwind CSS**, and form handling is implemented using **React Hook Form** and **Zod** for validation.
 
 ## Features
 
-* Add, edit, and delete todos
-* Mark todos as done or undone
-* Data persistence using localStorage
-* Form validation with Zod and React Hook Form
-* Styled using Tailwind CSS and shadcn/ui
-* Built with the Next.js App Router
-
----
-
-## Concepts Covered
-
-This project demonstrates key **Next.js App Router** concepts:
-
-* Server and Client Components (`"use client"`)
-* Dynamic routes (`/todos/[id]`, `/todos/[id]/edit`)
-* Local state management with a custom hook (`useLocalStorage`)
-* Data fetching through utility functions (`getTodoById`)
-* Component reusability (`TodoForm` for both create and edit)
-* UI composition using shadcn/ui components
-
----
+- User authentication (sign up, sign in, sign out) via Supabase
+- Persistent todos stored in Supabase database (no more localStorage)
+- Add, edit, and delete todos
+- Mark todos as done or undone
+- Profile page showing user info and editing profile
+- Form validation with Zod and React Hook Form
+- Styled using Tailwind CSS and shadcn/ui
+- Built with the Next.js App Router
 
 ## Tech Stack
 
-* Next.js (App Router)
-* React Hook Form + Zod
-* Tailwind CSS
-* shadcn/ui
-* TypeScript
-
----
+- Next.js (App Router)
+- Supabase (Auth + Database)
+- Drizzle ORM
+- React Hook Form + Zod
+- Tailwind CSS
+- shadcn/ui
+- TypeScript
 
 ## Installation & Setup
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/todo-app.git
+git clone https://github.com/abdulrafay-mergestack/todo-app-next.git
 
 # Navigate into the project directory
 cd todo-app
 
 # Install dependencies
 npm install
+```
 
-# Run the development server
+### 1. Set up environment variables
+
+Create a `.env.local` file in the root directory and add your Supabase credentials:
+
+```
+NEXT_PUBLIC_SUPABASE_URL=<your-supabase-url>
+NEXT_PUBLIC_SUPABASE_ANON_KEY=<your-supabase-anon-key>
+SUPABASE_DATABASE_URL=<your-supabase-database-url>
+```
+
+### 2. Run database migrations (Drizzle)
+
+```bash
+npm run db:push
+```
+
+### 3. Start the development server
+
+```bash
 npm run dev
 ```
 
 Open your browser and go to **[http://localhost:3000](http://localhost:3000)**
-
----

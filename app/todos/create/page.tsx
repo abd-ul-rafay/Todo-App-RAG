@@ -1,16 +1,17 @@
 "use client";
 
-import TodoForm from "@/components/TodoForm";
-import { useTodos } from "@/context/TodosContext";
-import Todo from "@/types/todo";
 import { useRouter } from "next/navigation";
 
-export default function CreateTodo() {
-  const { addTodo } = useTodos();
-  const router = useRouter();
+import Todo from "@/types/todo";
+import TodoForm from "@/components/todo/TodoForm";
+import { useTodos } from "@/context/TodosContext";
 
-  const handleCreateTodo = (data: Todo) => {
-    addTodo(data);
+export default function CreateTodo() {
+  const router = useRouter();
+  const { addTodo } = useTodos();
+
+  const handleCreateTodo = async (data: Todo) => {
+    await addTodo(data);
     router.push("/");
   };
 

@@ -1,0 +1,72 @@
+"use client";
+
+import { v4 as uuidv4 } from "uuid";
+import { useEffect, useState } from "react";
+
+import Todo from "@/types/todo";
+import { useAuth } from "@/context/AuthContext";
+
+const useSupabaseTodos = () => {
+  const { user } = useAuth();
+  const [todos, setTodos] = useState<Todo[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    if (!user) {
+      setTodos([]);
+      return;
+    }
+
+    const fetchTodos = async () => {
+      const res = await fetch(`/api/todos?createdBy=${user.id}`);
+      const { data } = await res.json();
+      setTodos(data);
+      setLoading(false);
+    };
+
+    fetchTodos();
+  }, [user]);
+
+  const addTodo = async (todo: Todo) => {
+    if (!user) return;
+    const newTodo = { ...todo, id: todo.id || uuidv4(), createdBy: user.id };
+    await fetch("/api/todos", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(newTodo),
+    });
+    setTodos((prev) => [newTodo, ...prev]);
+  };
+
+  const editTodo = async (updatedData: Todo) => {
+    if (!user) return;
+    await fetch("/api/todos", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...updatedData, updatedBy: user.id }),
+    });
+    setTodos((prev) =>
+      prev.map((t) => (t.id === updatedData.id ? { ...t, ...updatedData } : t))
+    );
+  };
+
+  const deleteTodo = async (id: string) => {
+    if (!user) return;
+    await fetch("/api/todos", {
+      method: "DELETE",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id, deletedBy: user.id }),
+    });
+    setTodos((prev) => prev.filter((t) => t.id !== id));
+  };
+
+  return {
+    todos,
+    addTodo,
+    editTodo,
+    deleteTodo,
+    loading,
+  };
+};
+
+export default useSupabaseTodos;
