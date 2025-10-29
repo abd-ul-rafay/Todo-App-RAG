@@ -14,7 +14,7 @@ const EditHandler = ({ todo }: IEditHandlerProps) => {
   const router = useRouter();
   const { editTodo } = useTodos();
 
-  const handleSubmit = async (data: Todo) => {
+  const handleSubmit = async (data: Partial<Todo>) => {
     await editTodo(data);
     router.push("/");
   };

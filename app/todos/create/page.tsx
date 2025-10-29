@@ -10,7 +10,7 @@ export default function CreateTodo() {
   const router = useRouter();
   const { addTodo } = useTodos();
 
-  const handleCreateTodo = async (data: Todo) => {
+  const handleCreateTodo = async (data: Partial<Todo>) => {
     await addTodo(data);
     router.push("/");
   };

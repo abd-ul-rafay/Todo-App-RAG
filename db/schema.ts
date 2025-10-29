@@ -7,9 +7,9 @@ import {
 } from "drizzle-orm/pg-core";
 
 export const todos = pgTable("todos", {
-  id: uuid("id").primaryKey().defaultRandom(),
+  id: uuid("id").primaryKey().notNull(),
   title: varchar("title", { length: 25 }).notNull(),
-  description: varchar("description", { length: 500 }),
+  description: varchar("description", { length: 200 }),
   completed: boolean("completed").default(false),
   createdAt: timestamp("created_at", { withTimezone: true })
     .defaultNow()
