@@ -19,10 +19,10 @@ import {
 } from "@/components/ui/field";
 import {
   Card,
-  CardHeader,
   CardTitle,
-  CardContent,
   CardFooter,
+  CardHeader,
+  CardContent,
 } from "@/components/ui/card";
 
 export default function EditProfile() {

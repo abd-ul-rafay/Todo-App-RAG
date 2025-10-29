@@ -4,11 +4,11 @@ import moment from "moment";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { LogOut, UserPen } from "lucide-react";
-import Loading from "@/components/common/Loading";
 
 import { useAuth } from "@/context/AuthContext";
 import { Button } from "@/components/ui/button";
 import { InfoItem } from "@/components/InfoItem";
+import Loading from "@/components/common/Loading";
 import {
   Card,
   CardHeader,

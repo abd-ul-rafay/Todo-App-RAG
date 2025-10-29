@@ -47,7 +47,7 @@ export async function POST(req: Request) {
 
 export async function PUT(req: Request) {
   const body = await req.json();
-  const { id, updatedBy, ...fields } = body;
+  const { id, updatedBy, title, description, completed } = body;
 
   if (!id) {
     return NextResponse.json({ error: "Missing todo id" }, { status: 400 });
@@ -56,9 +56,9 @@ export async function PUT(req: Request) {
   await db
     .update(todos)
     .set({
-      title: fields.title,
-      description: fields.description,
-      completed: fields.completed,
+      title,
+      description,
+      completed,
       updatedBy,
       updatedAt: moment().toDate(),
     })
