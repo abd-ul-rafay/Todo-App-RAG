@@ -1,14 +1,14 @@
 "use client";
 
 import moment from "moment";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { LogOut, UserPen } from "lucide-react";
+import Loading from "@/components/common/Loading";
 
 import { useAuth } from "@/context/AuthContext";
 import { Button } from "@/components/ui/button";
 import { InfoItem } from "@/components/InfoItem";
-import Loading from "@/components/common/Loading";
 import {
   Card,
   CardHeader,
@@ -30,16 +30,16 @@ import {
 
 export default function Profile() {
   const router = useRouter();
-  const { user, loading, signOut } = useAuth();
+  const { user, signOut } = useAuth();
   const [modelOpen, setModelOpen] = useState(false);
 
-  useEffect(() => {
-    if (!loading && !user) router.push("/auth");
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [user, loading]);
+  const handleSignOut = () => {
+    router.push("/auth");
+    signOut();
+  };
 
-  if (loading || !user) {
-    return <Loading message="Authenticating..." />;
+  if (!user) {
+    return <Loading message="Loading..." />
   }
 
   return (
@@ -82,7 +82,7 @@ export default function Profile() {
               </AlertDialogHeader>
               <AlertDialogFooter>
                 <AlertDialogCancel>Cancel</AlertDialogCancel>
-                <AlertDialogAction onClick={signOut}>
+                <AlertDialogAction onClick={handleSignOut}>
                   Yes, sign out
                 </AlertDialogAction>
               </AlertDialogFooter>

@@ -2,6 +2,7 @@
 
 import { toast } from "sonner";
 import { useForm } from "react-hook-form";
+import { useRouter } from "next/navigation";
 
 import { SignInData } from "@/types/auth";
 import { Input } from "@/components/ui/input";
@@ -17,6 +18,7 @@ import {
 } from "@/components/ui/field";
 
 export function SignInForm() {
+  const router = useRouter();
   const { signIn } = useAuth();
 
   const {
@@ -31,6 +33,8 @@ export function SignInForm() {
   const onSubmit = async (data: SignInData) => {
     try {
       await signIn(data.email, data.password);
+      router.refresh();
+      router.push("/");
     } catch (error) {
       toast("Error", {
         description:

@@ -1,10 +1,7 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
+import { useState } from "react";
 
-import { useAuth } from "@/context/AuthContext";
-import Loading from "@/components/common/Loading";
 import { SignInForm } from "@/components/auth/SignInForm";
 import { SignUpForm } from "@/components/auth/SignUpForm";
 import {
@@ -16,19 +13,7 @@ import {
 } from "@/components/ui/card";
 
 export default function AuthPage() {
-  const router = useRouter();
-  const { user, loading } = useAuth();
   const [isSignUp, setIsSignUp] = useState(false);
-
-  useEffect(() => {
-    if (!loading && user) router.push("/");
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [loading, user]);
-
-  if (loading || (!loading && user)) {
-    // when user is signing out too
-    return <Loading />;
-  }
 
   return (
     <main className="mx-auto mt-10 max-w-md px-4">

@@ -29,6 +29,16 @@ export default function EditProfile() {
   const router = useRouter();
   const { user, loading, updateUserProfile } = useAuth();
 
+  useEffect(() => {
+    if (user) {
+      reset({
+        name: user?.user_metadata?.name || "",
+        email: user?.email || "",
+      });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user]);
+
   const {
     register,
     handleSubmit,
@@ -41,22 +51,6 @@ export default function EditProfile() {
       email: "",
     },
   });
-
-  useEffect(() => {
-    if (!loading && !user) router.push("/auth");
-
-    if (user) {
-      reset({
-        name: user?.user_metadata?.name || "",
-        email: user?.email || "",
-      });
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [user, loading]);
-
-  if (loading || !user) {
-    return <Loading message="Loading profile..." />;
-  }
 
   const onSubmit = async (data: ProfileData) => {
     try {
@@ -73,6 +67,10 @@ export default function EditProfile() {
       });
     }
   };
+
+  if (loading) {
+    return <Loading message="Loading profile..." />
+  }
 
   return (
     <main className="mx-auto mt-8 max-w-2xl px-4">

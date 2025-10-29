@@ -6,24 +6,24 @@ The UI is built using **shadcn/ui** and **Tailwind CSS**, and form handling is i
 
 ## Features
 
-* User authentication (sign up, sign in, sign out) via Supabase
-* Persistent todos stored in Supabase database (no more localStorage)
-* Add, edit, and delete todos
-* Mark todos as done or undone
-* Profile page showing user info and editing profile
-* Form validation with Zod and React Hook Form
-* Styled using Tailwind CSS and shadcn/ui
-* Built with the Next.js App Router
+- User authentication (sign up, sign in, sign out) via Supabase
+- Persistent todos stored in Supabase database (no more localStorage)
+- Add, edit, and delete todos
+- Mark todos as done or undone
+- Profile page showing user info and editing profile
+- Form validation with Zod and React Hook Form
+- Styled using Tailwind CSS and shadcn/ui
+- Built with the Next.js App Router
 
 ## Tech Stack
 
-* Next.js (App Router)
-* Supabase (Auth + Database)
-* Drizzle ORM
-* React Hook Form + Zod
-* Tailwind CSS
-* shadcn/ui
-* TypeScript
+- Next.js (App Router)
+- Supabase (Auth + Database)
+- Drizzle ORM
+- React Hook Form + Zod
+- Tailwind CSS
+- shadcn/ui
+- TypeScript
 
 ## Installation & Setup
 
@@ -36,15 +36,16 @@ cd todo-app
 
 # Install dependencies
 npm install
-````
+```
 
 ### 1. Set up environment variables
+
 Create a `.env.local` file in the root directory and add your Supabase credentials:
 
 ```
 NEXT_PUBLIC_SUPABASE_URL=<your-supabase-url>
 NEXT_PUBLIC_SUPABASE_ANON_KEY=<your-supabase-anon-key>
-DATABASE_URL=<your-supabase-database-url>
+SUPABASE_DATABASE_URL=<your-supabase-database-url>
 ```
 
 ### 2. Run database migrations (Drizzle)
