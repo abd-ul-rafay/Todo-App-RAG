@@ -1,6 +1,5 @@
 "use client";
 
-import { v4 as uuidv4 } from "uuid";
 import { useEffect, useState } from "react";
 
 import Todo from "@/types/todo";
@@ -27,24 +26,35 @@ const useSupabaseTodos = () => {
     fetchTodos();
   }, [user]);
 
-  const addTodo = async (todo: Todo) => {
+  const addTodo = async (todo: Partial<Todo>) => {
     if (!user) return;
-    const newTodo = { ...todo, id: todo.id || uuidv4(), createdBy: user.id };
-    await fetch("/api/todos", {
+
+    const body = {
+      title: todo.title,
+      description: todo.description,
+      createdBy: user.id,
+    };
+
+    const res = await fetch("/api/todos", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(newTodo),
+      body: JSON.stringify(body),
     });
+
+    const { data: newTodo } = await res.json();
+
     setTodos((prev) => [newTodo, ...prev]);
   };
 
-  const editTodo = async (updatedData: Todo) => {
+  const editTodo = async (updatedData: Partial<Todo>) => {
     if (!user) return;
+
     await fetch("/api/todos", {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ ...updatedData, updatedBy: user.id }),
     });
+
     setTodos((prev) =>
       prev.map((t) => (t.id === updatedData.id ? { ...t, ...updatedData } : t))
     );
@@ -52,11 +62,13 @@ const useSupabaseTodos = () => {
 
   const deleteTodo = async (id: string) => {
     if (!user) return;
+
     await fetch("/api/todos", {
       method: "DELETE",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ id, deletedBy: user.id }),
     });
+
     setTodos((prev) => prev.filter((t) => t.id !== id));
   };
 

@@ -7,8 +7,8 @@ import useSupabaseTodos from "@/hooks/useSupabaseTodos";
 
 type TodosContextType = {
   todos: Todo[];
-  addTodo: (todo: Todo) => Promise<void>;
-  editTodo: (updatedData: Todo) => Promise<void>;
+  addTodo: (todo: Partial<Todo>) => Promise<void>;
+  editTodo: (updatedData: Partial<Todo>) => Promise<void>;
   deleteTodo: (id: string) => Promise<void>;
   loading: boolean;
 };

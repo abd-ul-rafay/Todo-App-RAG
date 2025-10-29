@@ -2,7 +2,6 @@
 
 import moment from "moment";
 import * as React from "react";
-import { v4 as uuidv4 } from "uuid";
 import { useRouter } from "next/navigation";
 import { Controller, useForm, SubmitHandler } from "react-hook-form";
 
@@ -28,7 +27,7 @@ import {
 
 interface ITodoFormProps {
   defaultValues?: Partial<Todo>;
-  onSubmit: (data: Todo) => Promise<void>;
+  onSubmit: (data: Partial<Todo>) => Promise<void>;
   isEditing?: boolean;
 }
 
@@ -59,8 +58,8 @@ export default function TodoForm({
       return;
     }
 
-    const todoData: Todo = {
-      id: defaultValues?.id || uuidv4(),
+    const todoData: Partial<Todo> = {
+      id: defaultValues?.id,
       title: data.title,
       description: data.description || "",
       completed: defaultValues?.completed ?? false,
