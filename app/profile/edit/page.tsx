@@ -104,7 +104,10 @@ export default function EditProfile() {
             </FieldGroup>
           </CardContent>
 
-          <CardFooter className="pt-2 flex justify-end">
+          <CardFooter className="pt-2 flex justify-end gap-2">
+            <Button type="button" onClick={() => router.back()} variant="secondary">
+              Cancel
+            </Button>
             <Button
               type="submit"
               className="w-full sm:w-auto"

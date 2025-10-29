@@ -10,22 +10,10 @@ The UI is built using **shadcn/ui** and **Tailwind CSS**, and form handling is i
 * Persistent todos stored in Supabase database (no more localStorage)
 * Add, edit, and delete todos
 * Mark todos as done or undone
-* Profile page showing user info
+* Profile page showing user info and editing profile
 * Form validation with Zod and React Hook Form
 * Styled using Tailwind CSS and shadcn/ui
 * Built with the Next.js App Router
-
-## Concepts Covered
-
-This project demonstrates key **Next.js App Router** and **Supabase integration** concepts:
-
-* Supabase client setup and authentication management
-* Server and Client Components (`"use client"`)
-* Dynamic routes (`/todos/[id]`, `/todos/[id]/edit`)
-* State management and data fetching using custom hooks (`useSupabaseTodos`)
-* Database modeling and migrations with Drizzle ORM
-* Component reusability (`TodoForm` for both create and edit)
-* UI composition using shadcn/ui components
 
 ## Tech Stack
 
@@ -41,7 +29,7 @@ This project demonstrates key **Next.js App Router** and **Supabase integration*
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/todo-app.git
+git clone https://github.com/abdulrafay-mergestack/todo-app-next.git
 
 # Navigate into the project directory
 cd todo-app

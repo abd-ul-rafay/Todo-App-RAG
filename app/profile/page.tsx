@@ -39,7 +39,7 @@ export default function Profile() {
   }, [user, loading]);
 
   if (loading || !user) {
-    return <Loading message="Loading user..." />;
+    return <Loading message="Authenticating..." />;
   }
 
   return (
