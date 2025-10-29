@@ -7,22 +7,20 @@ import useSupabaseTodos from "@/hooks/useSupabaseTodos";
 
 type TodosContextType = {
   todos: Todo[];
-  addTodo: (todo: Todo) => void;
-  editTodo: (id: string, updatedData: Todo) => Promise<void>;
-  deleteTodo: (id: string) => void;
-  findTodoById: (id: string) => Todo | undefined;
+  addTodo: (todo: Todo) => Promise<void>;
+  editTodo: (updatedData: Todo) => Promise<void>;
+  deleteTodo: (id: string) => Promise<void>;
   loading: boolean;
 };
 
 const TodosContext = createContext<TodosContextType | null>(null);
 
 export const TodosProvider = ({ children }: { children: React.ReactNode }) => {
-  const { todos, addTodo, editTodo, deleteTodo, findTodoById, loading } =
-    useSupabaseTodos();
+  const { todos, addTodo, editTodo, deleteTodo, loading } = useSupabaseTodos();
 
   return (
     <TodosContext.Provider
-      value={{ todos, addTodo, editTodo, deleteTodo, findTodoById, loading }}
+      value={{ todos, addTodo, editTodo, deleteTodo, loading }}
     >
       {children}
     </TodosContext.Provider>

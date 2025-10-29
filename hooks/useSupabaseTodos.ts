@@ -8,19 +8,19 @@ import { useAuth } from "@/context/AuthContext";
 
 const useSupabaseTodos = () => {
   const { user } = useAuth();
-  const [todosList, setTodosList] = useState<Todo[]>([]);
+  const [todos, setTodos] = useState<Todo[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     if (!user) {
-      setTodosList([]);
+      setTodos([]);
       return;
     }
 
     const fetchTodos = async () => {
       const res = await fetch(`/api/todos?createdBy=${user.id}`);
       const { data } = await res.json();
-      setTodosList(data);
+      setTodos(data);
       setLoading(false);
     };
 
@@ -35,17 +35,19 @@ const useSupabaseTodos = () => {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(newTodo),
     });
-    setTodosList((prev) => [newTodo, ...prev]);
+    setTodos((prev) => [newTodo, ...prev]);
   };
 
-  const editTodo = async (id: string, updatedData: Todo) => {
+  const editTodo = async (updatedData: Todo) => {
     if (!user) return;
     await fetch("/api/todos", {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ ...updatedData, updatedBy: user.id }),
     });
-    setTodosList((prev) => prev.map((t) => (t.id === id ? { ...t, ...updatedData } : t)));
+    setTodos((prev) =>
+      prev.map((t) => (t.id === updatedData.id ? { ...t, ...updatedData } : t))
+    );
   };
 
   const deleteTodo = async (id: string) => {
@@ -55,17 +57,14 @@ const useSupabaseTodos = () => {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ id, deletedBy: user.id }),
     });
-    setTodosList((prev) => prev.filter((t) => t.id !== id));
+    setTodos((prev) => prev.filter((t) => t.id !== id));
   };
 
-  const findTodoById = (id: string) => todosList.find((t) => t.id === id);
-
   return {
-    todos: todosList,
+    todos,
     addTodo,
     editTodo,
     deleteTodo,
-    findTodoById,
     loading,
   };
 };

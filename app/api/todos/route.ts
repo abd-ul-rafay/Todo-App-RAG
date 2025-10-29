@@ -82,7 +82,7 @@ export async function DELETE(req: Request) {
     .update(todos)
     .set({
       isDeleted: true,
-      deletedAt: new Date(),
+      deletedAt: moment().toDate(),
       deletedBy,
     })
     .where(eq(todos.id, id));

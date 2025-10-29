@@ -1,31 +1,23 @@
-"use client";
-
-import { useParams, useRouter } from "next/navigation";
-
-import Todo from "@/types/todo";
-import TodoForm from "@/components/todo/TodoForm";
-import { useTodos } from "@/context/TodosContext";
+import { getTodoById } from "@/app/actions/todos";
 import NotFound from "@/components/common/NotFound";
+import EditHandler from "@/components/todo/EditHandler";
 
-export default function EditTodo() {
-  const router = useRouter();
-  const { loading, editTodo, findTodoById } = useTodos();
-  const { id } = useParams() as { id: string };
-  const todo = findTodoById(id);
+interface IEditTodoProps {
+  params: Promise<{ id: string }>;
+}
 
-  const handleSubmit = (data: Todo) => {
-    editTodo(id, data);
-    router.push("/");
-  };
-
-  if (!loading && !todo) {
+export default async function EditTodo({ params }: IEditTodoProps) {
+  const { id } = await params;
+  const todo = await getTodoById(id);
+  
+  if (!todo) {
     return <NotFound label="Todo" />;
   }
 
   return (
     <main className="mx-auto mt-8 max-w-2xl px-4">
       <h1 className="text-xl font-semibold">Edit Todo</h1>
-      <TodoForm defaultValues={todo} onSubmit={handleSubmit} isEditing />
+      <EditHandler todo={todo} />
     </main>
   );
 }

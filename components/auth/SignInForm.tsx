@@ -1,7 +1,6 @@
 "use client";
 
 import { toast } from "sonner";
-import { useState } from "react";
 import { useForm } from "react-hook-form";
 
 import { SignInData } from "@/types/auth";
@@ -19,19 +18,17 @@ import {
 
 export function SignInForm() {
   const { signIn } = useAuth();
-  const [isLoading, setIsLoading] = useState(false);
 
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isSubmitting },
   } = useForm<SignInData>({
     resolver: zodResolver(signInSchema),
     defaultValues: { email: "", password: "" },
   });
 
   const onSubmit = async (data: SignInData) => {
-    setIsLoading(true);
     try {
       await signIn(data.email, data.password);
     } catch (error) {
@@ -39,8 +36,6 @@ export function SignInForm() {
         description:
           error instanceof Error ? error.message : "Something went wrong.",
       });
-    } finally {
-      setIsLoading(false);
     }
   };
 
@@ -73,7 +68,7 @@ export function SignInForm() {
 
         <Button
           type="submit"
-          isLoading={isLoading}
+          isLoading={isSubmitting}
           className="w-full mt-2 flex items-center justify-center gap-2"
         >
           Sign In

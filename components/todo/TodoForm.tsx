@@ -28,7 +28,7 @@ import {
 
 interface ITodoFormProps {
   defaultValues?: Partial<Todo>;
-  onSubmit: (data: Todo) => void;
+  onSubmit: (data: Todo) => Promise<void>;
   isEditing?: boolean;
 }
 
@@ -43,8 +43,8 @@ export default function TodoForm({
   const {
     handleSubmit,
     control,
+    formState: { isDirty, isSubmitting },
     reset,
-    formState: { isDirty },
   } = useForm<BaseTodo>({
     resolver: zodResolver(todoSchema),
     defaultValues: {
@@ -54,7 +54,7 @@ export default function TodoForm({
     },
   });
 
-  const handleFormSubmit: SubmitHandler<BaseTodo> = (data) => {
+  const handleFormSubmit: SubmitHandler<BaseTodo> = async (data) => {
     if (!user) {
       return;
     }
@@ -73,7 +73,7 @@ export default function TodoForm({
       isDeleted: defaultValues?.isDeleted ?? false,
     };
 
-    onSubmit(todoData);
+    await onSubmit(todoData);
   };
 
   return (
@@ -133,7 +133,7 @@ export default function TodoForm({
                 variant="outline"
                 onClick={() => {
                   if (isEditing) {
-                    router.back();
+                    router.push("/");
                   } else {
                     reset();
                   }
@@ -144,6 +144,7 @@ export default function TodoForm({
               <Button
                 type="submit"
                 form="todo-form"
+                isLoading={isSubmitting}
                 disabled={isEditing && !isDirty}
               >
                 Submit

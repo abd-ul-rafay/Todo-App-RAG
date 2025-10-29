@@ -2,7 +2,7 @@
 
 import { toast } from "sonner";
 import { useForm } from "react-hook-form";
-import { Dispatch, SetStateAction, useState } from "react";
+import { Dispatch, SetStateAction } from "react";
 
 import { SignUpData } from "@/types/auth";
 import { Input } from "@/components/ui/input";
@@ -23,20 +23,18 @@ interface ISignUpFormProps {
 
 export function SignUpForm({ setIsSignUp }: ISignUpFormProps) {
   const { signUp } = useAuth();
-  const [isLoading, setIsLoading] = useState(false);
 
   const {
     register,
     handleSubmit,
     reset,
-    formState: { errors },
+    formState: { errors, isSubmitting },
   } = useForm<SignUpData>({
     resolver: zodResolver(signUpSchema),
     defaultValues: { name: "", email: "", password: "", confirmPassword: "" },
   });
 
   const onSubmit = async (data: SignUpData) => {
-    setIsLoading(true);
     try {
       await signUp(data.email, data.password, { name: data.name });
       toast("Check your email", {
@@ -49,8 +47,6 @@ export function SignUpForm({ setIsSignUp }: ISignUpFormProps) {
         description:
           error instanceof Error ? error.message : "Something went wrong.",
       });
-    } finally {
-      setIsLoading(false);
     }
   };
 
@@ -106,7 +102,7 @@ export function SignUpForm({ setIsSignUp }: ISignUpFormProps) {
 
         <Button
           type="submit"
-          isLoading={isLoading}
+          isLoading={isSubmitting}
           className="w-full mt-2 flex items-center justify-center gap-2"
         >
           Create Account

@@ -1,9 +1,9 @@
 "use client";
 
 import moment from "moment";
-import { LogOut, UserPen } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { LogOut, UserPen } from "lucide-react";
 
 import { useAuth } from "@/context/AuthContext";
 import { Button } from "@/components/ui/button";
@@ -45,11 +45,8 @@ export default function Profile() {
   return (
     <main className="mx-auto mt-8 max-w-2xl px-4">
       <Card className="hover:bg-white/5 transition border border-white/10 shadow-md">
-        <CardHeader className="flex items-center justify-between">
+        <CardHeader>
           <CardTitle className="text-xl font-semibold">Your Profile</CardTitle>
-          <Button variant="ghost" size="icon" className="p-0">
-            <UserPen />
-          </Button>
         </CardHeader>
 
         <CardContent className="space-y-3">
@@ -61,10 +58,17 @@ export default function Profile() {
           />
         </CardContent>
 
-        <CardFooter className="pt-4">
+        <CardFooter className="pt-4 flex-col sm:flex-row gap-2">
+          <Button
+            className="w-full sm:w-auto grow"
+            variant="secondary"
+            onClick={() => router.push("/profile/edit")}
+          >
+            <UserPen className="w-4 h-4 mr-1" /> Edit Profile
+          </Button>
           <AlertDialog open={modelOpen} onOpenChange={setModelOpen}>
             <AlertDialogTrigger asChild>
-              <Button className="w-full" variant="destructive">
+              <Button className="w-full sm:w-auto grow" variant="destructive">
                 <LogOut className="w-4 h-4 mr-1" /> Sign Out
               </Button>
             </AlertDialogTrigger>

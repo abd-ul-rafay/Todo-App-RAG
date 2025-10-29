@@ -15,6 +15,13 @@
       "when": 1761638523564,
       "tag": "0001_motionless_lily_hollister",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1761722329535,
+      "tag": "0002_condemned_black_bolt",
+      "breakpoints": true
     }
   ]
 }

@@ -32,8 +32,8 @@ export default function TodoActions({ todoId, completed }: ITodoActionsProps) {
     router.push(`/todos/${todoId}/edit`);
   };
 
-  const handleDelete = () => {
-    deleteTodo(todoId);
+  const handleDelete = async () => {
+    await deleteTodo(todoId);
     setModelOpen(false);
   };
 

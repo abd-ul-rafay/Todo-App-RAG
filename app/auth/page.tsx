@@ -23,9 +23,10 @@ export default function AuthPage() {
   useEffect(() => {
     if (!loading && user) router.push("/");
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [user, loading]);
+  }, [loading, user]);
 
   if (loading || (!loading && user)) {
+    // when user is signing out too
     return <Loading />;
   }
 

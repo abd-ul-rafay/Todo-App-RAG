@@ -21,7 +21,7 @@ export default function TodoItem({ todo }: ITodoItemProps) {
 
   const toggleCompleted = async () => {
     setEditLoading(true);
-    await editTodo(todo.id!, { ...todo, completed: !todo.completed });
+    await editTodo({ ...todo, completed: !todo.completed });
     setEditLoading(false);
   };
 

@@ -7,7 +7,11 @@ export const signInSchema = z.object({
 
 export const signUpSchema = signInSchema
   .extend({
-    name: z.string().trim().min(2, "Name must be at least 2 characters"),
+    name: z
+      .string()
+      .trim()
+      .min(2, "Name must be at least 2 characters")
+      .max(25, "Name can't be more than 25 characters"),
     confirmPassword: z.string().min(6, "Please confirm your password"),
   })
   .refine((data) => data.password === data.confirmPassword, {
