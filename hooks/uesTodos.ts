@@ -1,0 +1,71 @@
+import { useAuth } from "@/context/AuthContext";
+import Todo from "@/types/todo";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+
+export const useTodos = () => {
+  const queryClient = useQueryClient();
+  const { user } = useAuth();
+  const userId = user?.id;
+
+  const todosQuery = useQuery<Todo[]>({
+    queryKey: ["todos", userId],
+    queryFn: async () => {
+      if (!userId) return [];
+
+      const res = await fetch(`/api/todos?createdBy=${userId}`);
+      const { data } = await res.json();
+      return data as Todo[];
+    },
+    enabled: !!userId,
+  });
+
+  const addTodo = useMutation({
+    mutationFn: async (newTodo: Partial<Todo>) => {
+      if (!userId) throw new Error("User not logged in");
+
+      const res = await fetch("/api/todos", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...newTodo, createdBy: userId }),
+      });
+      const { data } = await res.json();
+      return data;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["todos", userId] });
+    },
+  });
+
+  const editTodo = useMutation({
+    mutationFn: async (updatedTodo: Partial<Todo>) => {
+      if (!userId) throw new Error("User not logged in");
+
+      await fetch("/api/todos", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...updatedTodo, updatedBy: userId }),
+      });
+      return updatedTodo;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["todos", userId] });
+    },
+  });
+
+  const deleteTodo = useMutation({
+    mutationFn: async (id: string) => {
+      if (!userId) throw new Error("User not logged in");
+
+      await fetch("/api/todos", {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id, deletedBy: userId }),
+      });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["todos", userId] });
+    },
+  });
+
+  return { todosQuery, addTodo, editTodo, deleteTodo };
+};
