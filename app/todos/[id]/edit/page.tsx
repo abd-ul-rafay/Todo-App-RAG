@@ -16,6 +16,7 @@ export default async function EditTodo({ params }: IEditTodoProps) {
 
   return (
     <main className="mx-auto mt-8 max-w-2xl px-4">
+      {/* Client component for handling route and form */}
       <EditHandler todo={todo} />
     </main>
   );

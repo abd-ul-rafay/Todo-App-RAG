@@ -11,13 +11,13 @@ import { Button } from "@/components/ui/button";
 import Loading from "@/components/common/Loading";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { profileSchema, ProfileData } from "@/lib/schemas/profile";
+import { Card, CardFooter, CardContent } from "@/components/ui/card";
 import {
   Field,
   FieldLabel,
   FieldError,
   FieldGroup,
 } from "@/components/ui/field";
-import { Card, CardFooter, CardContent } from "@/components/ui/card";
 
 export default function EditProfile() {
   const router = useRouter();

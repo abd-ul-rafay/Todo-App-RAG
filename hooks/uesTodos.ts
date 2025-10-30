@@ -47,6 +47,19 @@ export const useTodos = () => {
       });
       return updatedTodo;
     },
+    // for optimistic update
+    onMutate: async (updatedTodo) => {
+      await queryClient.cancelQueries({ queryKey: ["todos", userId] });
+      const previousTodos = queryClient.getQueryData<Todo[]>(["todos", userId]);
+
+      queryClient.setQueryData<Todo[]>(["todos", userId], (old) =>
+        old?.map((todo) =>
+          todo.id === updatedTodo.id ? { ...todo, ...updatedTodo } : todo
+        )
+      );
+
+      return { previousTodos };
+    },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["todos", userId] });
     },
