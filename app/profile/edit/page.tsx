@@ -69,7 +69,7 @@ export default function EditProfile() {
   };
 
   if (loading) {
-    return <Loading message="Loading profile..." />
+    return <Loading message="Loading profile..." />;
   }
 
   return (
@@ -102,8 +102,13 @@ export default function EditProfile() {
             </FieldGroup>
           </CardContent>
 
-          <CardFooter className="pt-2 flex justify-end gap-2">
-            <Button type="button" onClick={() => router.back()} variant="secondary">
+          <CardFooter className="pt-2 flex flex-col sm:flex-row justify-end gap-2">
+            <Button
+              className="w-full sm:w-auto"
+              type="button"
+              onClick={() => router.back()}
+              variant="secondary"
+            >
               Cancel
             </Button>
             <Button

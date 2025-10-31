@@ -17,7 +17,7 @@ export default function Loading({
   return (
     <div
       className={cn(
-        "flex justify-center items-center mt-16 text-white/70",
+        "flex justify-center items-center mt-16 text-muted-foreground",
         className
       )}
     >

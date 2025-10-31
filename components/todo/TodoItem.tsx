@@ -61,7 +61,7 @@ export default function TodoItem({ todo }: ITodoItemProps) {
             </CardTitle>
           </div>
 
-          <p className="text-xs text-white/60">
+          <p className="text-xs text-muted-foreground">
             {moment(todo.createdAt).fromNow()}
           </p>
         </div>
@@ -71,8 +71,8 @@ export default function TodoItem({ todo }: ITodoItemProps) {
         {todo.description && (
           <p
             className={cn(
-              "text-sm text-white/60",
-              todo.completed && "line-through text-white/40"
+              "text-sm text-muted-foreground",
+              todo.completed && "line-through"
             )}
           >
             {todo.description}

@@ -29,11 +29,11 @@ export default function AuthPage() {
         </CardContent>
 
         <CardFooter className="flex justify-center">
-          <p className="text-sm text-center text-white/70">
+          <p className="text-sm text-center text-muted-foreground">
             {isSignUp ? "Already have an account? " : "Don’t have an account? "}
             <button
               type="button"
-              className="text-white hover:underline ml-1 cursor-pointer"
+              className="hover:underline ml-1 cursor-pointer"
               onClick={() => setIsSignUp(!isSignUp)}
             >
               {isSignUp ? "Sign in" : "Sign up"}

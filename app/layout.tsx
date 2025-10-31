@@ -6,6 +6,7 @@ import Header from "@/components/Header";
 import { Toaster } from "@/components/ui/sonner";
 import { AuthProvider } from "@/context/AuthContext";
 import { TodosProvider } from "@/context/TodosContext";
+import { ThemeProvider } from "@/providers/ThemeProvider";
 
 const poppins = Poppins({
   weight: "400",
@@ -23,11 +24,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en" suppressHydrationWarning>
       <body className={`${poppins.className} antialiased`}>
         <AuthProvider>
-          <Header />
-          <TodosProvider>{children}</TodosProvider>
+          <ThemeProvider>
+            <Header />
+            <TodosProvider>{children}</TodosProvider>
+          </ThemeProvider>
         </AuthProvider>
         <Toaster position="top-center" />
       </body>
