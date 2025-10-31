@@ -5,7 +5,6 @@ import "@/app/globals.css";
 import Providers from "@/app/providers";
 import Header from "@/components/Header";
 import { Toaster } from "@/components/ui/sonner";
-import { AuthProvider } from "@/context/AuthContext";
 
 const poppins = Poppins({
   weight: "400",
@@ -26,11 +25,9 @@ export default function RootLayout({
     <html lang="en" className="dark">
       <body className={`${poppins.className} antialiased`}>
         <Providers>
-          <AuthProvider>
-            <Header />
-            {children}
-            <Toaster position="top-center" />
-          </AuthProvider>
+          <Header />
+          {children}
+          <Toaster position="top-center" />
         </Providers>
       </body>
     </html>
