@@ -6,8 +6,8 @@ import { CheckCircle2, Circle } from "lucide-react";
 
 import Todo from "@/types/todo";
 import { cn } from "@/lib/utils";
+import { useTodos } from "@/hooks/uesTodos";
 import { Button } from "@/components/ui/button";
-import { useTodos } from "@/context/TodosContext";
 import TodoActions from "@/components/todo/TodoActions";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
@@ -21,7 +21,7 @@ export default function TodoItem({ todo }: ITodoItemProps) {
 
   const toggleCompleted = async () => {
     setEditLoading(true);
-    await editTodo({ ...todo, completed: !todo.completed });
+    await editTodo.mutateAsync({ ...todo, completed: !todo.completed });
     setEditLoading(false);
   };
 

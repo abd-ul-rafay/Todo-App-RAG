@@ -4,8 +4,8 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Edit, Trash2 } from "lucide-react";
 
+import { useTodos } from "@/hooks/uesTodos";
 import { Button } from "@/components/ui/button";
-import { useTodos } from "@/context/TodosContext";
 import {
   AlertDialog,
   AlertDialogTitle,
@@ -33,7 +33,7 @@ export default function TodoActions({ todoId, completed }: ITodoActionsProps) {
   };
 
   const handleDelete = async () => {
-    await deleteTodo(todoId);
+    await deleteTodo.mutateAsync(todoId);
     setModelOpen(false);
   };
 

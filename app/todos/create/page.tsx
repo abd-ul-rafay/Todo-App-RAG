@@ -3,17 +3,24 @@
 import { useRouter } from "next/navigation";
 
 import Todo from "@/types/todo";
+import { useTodos } from "@/hooks/uesTodos";
+import { useAuth } from "@/context/AuthContext";
 import TodoForm from "@/components/todo/TodoForm";
-import { useTodos } from "@/context/TodosContext";
+import Loading from "@/components/common/Loading";
 
 export default function CreateTodo() {
   const router = useRouter();
+  const { user } = useAuth();
   const { addTodo } = useTodos();
 
   const handleCreateTodo = async (data: Partial<Todo>) => {
-    await addTodo(data);
+    await addTodo.mutateAsync(data);
     router.push("/");
   };
+
+  if (!user) {
+    return <Loading />;
+  }
 
   return (
     <main className="mx-auto mt-8 max-w-2xl px-4">
