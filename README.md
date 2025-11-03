@@ -1,31 +1,33 @@
 # Todo App
 
-A **Todo App** built with **Next.js**, integrated with **Supabase** for backend services and **Drizzle ORM** for database management.  
-It allows users to add, edit, delete, and mark todos as done, with authentication and persistent cloud data.  
+A **Todo App** built with **Next.js**, integrated with **Supabase** for backend services and **Drizzle ORM** for database management.
+It allows users to add, edit, delete, filter, and mark todos as done, with authentication and persistent cloud data.
+State and data management use **React Query** for server state and **Jotai** for lightweight client state.
 The UI is built using **shadcn/ui** and **Tailwind CSS**, and form handling is implemented using **React Hook Form** and **Zod** for validation.
 
 ## Features
 
-- User authentication (sign up, sign in, sign out) via Supabase
-- Persistent todos stored in Supabase database (no more localStorage)
-- Add, edit, and delete todos
-- Mark todos as done or undone
-- Profile page showing user info and editing profile
-- Form validation with Zod and React Hook Form
-- Styled using Tailwind CSS and shadcn/ui
-- Built with the Next.js App Router
+* User authentication via Supabase
+* Persistent todos stored in Supabase database
+* Add, edit, delete, and filter todos
+* Mark todos as completed or not
+* Global server state with React Query for todos CRUD
+* Client state with Jotai for UI filtering
+* Profile page for viewing and updating user info
 
 ## Tech Stack
 
-- Next.js (App Router)
-- Supabase (Auth + Database)
-- Drizzle ORM
-- React Hook Form + Zod
-- Tailwind CSS
-- shadcn/ui
-- TypeScript
+* Next.js (App Router)
+* Supabase (Auth and Database)
+* Drizzle ORM
+* React Query (server state)
+* Jotai (client state)
+* React Hook Form + Zod
+* Tailwind CSS
+* shadcn/ui
+* TypeScript
 
-## Installation & Setup
+## Installation and Setup
 
 ```bash
 # Clone the repository
@@ -38,9 +40,9 @@ cd todo-app
 npm install
 ```
 
-### 1. Set up environment variables
+### 1. Set environment variables
 
-Create a `.env.local` file in the root directory and add your Supabase credentials:
+Create a `.env.local` file and add your Supabase credentials:
 
 ```
 NEXT_PUBLIC_SUPABASE_URL=<your-supabase-url>

@@ -1,4 +1,5 @@
 import TodosList from "@/components/todo/TodosList";
+import TodoFilter from "@/components/todo/TodoFilter";
 import CreateButton from "@/components/todo/CreateButton";
 
 export default function Home() {
@@ -8,6 +9,7 @@ export default function Home() {
         <h1 className="sm:text-xl font-semibold">Your Todos</h1>
         <CreateButton />
       </div>
+      <TodoFilter />
       <TodosList />
     </main>
   );

@@ -11,19 +11,13 @@ import { Button } from "@/components/ui/button";
 import Loading from "@/components/common/Loading";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { profileSchema, ProfileData } from "@/lib/schemas/profile";
+import { Card, CardFooter, CardContent } from "@/components/ui/card";
 import {
   Field,
   FieldLabel,
   FieldError,
   FieldGroup,
 } from "@/components/ui/field";
-import {
-  Card,
-  CardTitle,
-  CardFooter,
-  CardHeader,
-  CardContent,
-} from "@/components/ui/card";
 
 export default function EditProfile() {
   const router = useRouter();
@@ -69,16 +63,13 @@ export default function EditProfile() {
   };
 
   if (loading) {
-    return <Loading message="Loading profile..." />;
+    return <Loading />;
   }
 
   return (
     <main className="mx-auto mt-8 max-w-2xl px-4">
-      <Card className="hover:bg-white/5 transition border border-white/10 shadow-md">
-        <CardHeader>
-          <CardTitle className="text-xl font-semibold">Edit Profile</CardTitle>
-        </CardHeader>
-
+      <h1 className="text-xl font-semibold">Edit Profile</h1>
+      <Card className="mt-4 hover:bg-white/5 transition border border-white/10 shadow-md">
         <form onSubmit={handleSubmit(onSubmit)}>
           <CardContent>
             <FieldGroup>

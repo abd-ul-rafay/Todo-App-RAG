@@ -2,10 +2,9 @@ import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
 
 import "@/app/globals.css";
+import Providers from "@/app/providers";
 import Header from "@/components/Header";
 import { Toaster } from "@/components/ui/sonner";
-import { TodosProvider } from "@/context/TodosContext";
-import { ThemeProvider } from "@/providers/ThemeProvider";
 
 const poppins = Poppins({
   weight: "400",
@@ -25,11 +24,11 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={`${poppins.className} antialiased`}>
-        <ThemeProvider>
+        <Providers>
           <Header />
-          <TodosProvider>{children}</TodosProvider>
-        </ThemeProvider>
-        <Toaster position="top-center" />
+          {children}
+          <Toaster position="top-center" />
+        </Providers>
       </body>
     </html>
   );

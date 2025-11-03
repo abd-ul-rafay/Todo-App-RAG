@@ -3,8 +3,10 @@
 import { useRouter } from "next/navigation";
 
 import Todo from "@/types/todo";
+import { useTodos } from "@/hooks/uesTodos";
+import { useAuth } from "@/context/AuthContext";
+import Loading from "@/components/common/Loading";
 import TodoForm from "@/components/todo/TodoForm";
-import { useTodos } from "@/context/TodosContext";
 
 interface IEditHandlerProps {
   todo: Todo;
@@ -12,14 +14,24 @@ interface IEditHandlerProps {
 
 const EditHandler = ({ todo }: IEditHandlerProps) => {
   const router = useRouter();
+  const { user } = useAuth();
   const { editTodo } = useTodos();
 
   const handleSubmit = async (data: Partial<Todo>) => {
-    await editTodo(data);
+    await editTodo.mutateAsync(data);
     router.push("/");
   };
 
-  return <TodoForm defaultValues={todo} onSubmit={handleSubmit} isEditing />;
+  if (!user) {
+    return <Loading />;
+  }
+
+  return (
+    <>
+      <h1 className="text-xl font-semibold">Edit Todo</h1>
+      <TodoForm defaultValues={todo} onSubmit={handleSubmit} isEditing />
+    </>
+  );
 };
 
 export default EditHandler;

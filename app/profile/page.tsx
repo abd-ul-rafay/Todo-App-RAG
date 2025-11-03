@@ -9,13 +9,7 @@ import { useAuth } from "@/context/AuthContext";
 import { Button } from "@/components/ui/button";
 import { InfoItem } from "@/components/InfoItem";
 import Loading from "@/components/common/Loading";
-import {
-  Card,
-  CardHeader,
-  CardTitle,
-  CardContent,
-  CardFooter,
-} from "@/components/ui/card";
+import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import {
   AlertDialog,
   AlertDialogTitle,
@@ -39,16 +33,13 @@ export default function Profile() {
   };
 
   if (!user) {
-    return <Loading message="Loading..." />
+    return <Loading />;
   }
 
   return (
     <main className="mx-auto mt-8 max-w-2xl px-4">
-      <Card className="hover:bg-white/5 transition border border-white/10 shadow-md">
-        <CardHeader>
-          <CardTitle className="text-xl font-semibold">Your Profile</CardTitle>
-        </CardHeader>
-
+      <h1 className="text-xl font-semibold">Your Profile</h1>
+      <Card className="mt-4 hover:bg-white/5 transition border border-white/10 shadow-md">
         <CardContent className="space-y-3">
           <InfoItem label="Name" value={user?.user_metadata?.name} />
           <InfoItem label="Email" value={user?.email} />
