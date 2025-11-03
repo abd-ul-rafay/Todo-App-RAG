@@ -14,13 +14,10 @@ export default function NotFound({ label }: INotFoundProps) {
   return (
     <main className="mx-auto mt-36 max-w-2xl px-4 text-center">
       <h1 className="text-2xl font-semibold">{label} not found</h1>
-      <p className="mt-2 text-white/60">
+      <p className="mt-2 text-muted-foreground">
         The {label.toLowerCase()} you’re looking for doesn’t exist.
       </p>
-      <Button
-        onClick={() => router.back()}
-        className="mt-6"
-      >
+      <Button onClick={() => router.back()} className="mt-6">
         Go Back
       </Button>
     </main>

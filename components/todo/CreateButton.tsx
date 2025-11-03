@@ -14,7 +14,10 @@ export default function CreateButton() {
 
   return (
     <Button variant="secondary" onClick={handleCreate}>
-      <ListTodo className="w-4 h-4 mr-1" /> Create New Todo
+      <ListTodo className="w-4 h-4 mr-1" />{" "}
+      <p>
+        Create<span className="hidden sm:inline"> New Todo</span>
+      </p>
     </Button>
   );
 }
