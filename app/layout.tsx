@@ -4,7 +4,6 @@ import { Poppins } from "next/font/google";
 import "@/app/globals.css";
 import Header from "@/components/Header";
 import { Toaster } from "@/components/ui/sonner";
-import { AuthProvider } from "@/context/AuthContext";
 import { TodosProvider } from "@/context/TodosContext";
 import { ThemeProvider } from "@/providers/ThemeProvider";
 
@@ -26,12 +25,10 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={`${poppins.className} antialiased`}>
-        <AuthProvider>
-          <ThemeProvider>
-            <Header />
-            <TodosProvider>{children}</TodosProvider>
-          </ThemeProvider>
-        </AuthProvider>
+        <ThemeProvider>
+          <Header />
+          <TodosProvider>{children}</TodosProvider>
+        </ThemeProvider>
         <Toaster position="top-center" />
       </body>
     </html>
