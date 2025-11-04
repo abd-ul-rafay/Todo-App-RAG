@@ -1,7 +1,8 @@
-import { z } from "zod";
-import { todoSchema } from "@/lib/schemas/todo";
+import { InferType } from "yup";
 
-export type BaseTodo = z.infer<typeof todoSchema>;
+import todoSchema from "@/lib/schemas/todo";
+
+export type BaseTodo = InferType<typeof todoSchema>;
 
 export default interface Todo extends BaseTodo {
   id: string;

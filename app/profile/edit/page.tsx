@@ -5,12 +5,13 @@ import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { useRouter } from "next/navigation";
 
+import ProfileData from "@/types/profile";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/context/AuthContext";
 import { Button } from "@/components/ui/button";
 import Loading from "@/components/common/Loading";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { profileSchema, ProfileData } from "@/lib/schemas/profile";
+import profileSchema from "@/lib/schemas/profile";
+import { yupResolver } from "@hookform/resolvers/yup";
 import { Card, CardFooter, CardContent } from "@/components/ui/card";
 import {
   Field,
@@ -39,7 +40,7 @@ export default function EditProfile() {
     formState: { errors, isDirty, isSubmitting },
     reset,
   } = useForm<ProfileData>({
-    resolver: zodResolver(profileSchema),
+    resolver: yupResolver(profileSchema),
     defaultValues: {
       name: "",
       email: "",

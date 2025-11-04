@@ -1,15 +1,18 @@
-import { z } from "zod";
+import * as yup from "yup";
 
-export const todoSchema = z.object({
-  title: z
+const todoSchema = yup.object({
+  title: yup
     .string()
     .trim()
     .min(1, "Todo title cannot be empty")
-    .max(25, "Todo title can't be longer than 25 characters"),
-  description: z
+    .max(25, "Todo title cannot be longer than 25 characters")
+    .required("Todo title cannot be empty"),
+  description: yup
     .string()
     .trim()
-    .max(200, "Description can't be longer than 200 characters")
-    .default("")
-    .optional(),
+    .max(200, "Description cannot be longer than 200 characters")
+    .optional()
+    .default(""),
 });
+
+export default todoSchema;
