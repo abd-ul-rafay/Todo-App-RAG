@@ -17,6 +17,8 @@ export const useTodos = () => {
       return data as Todo[];
     },
     enabled: !!userId,
+    staleTime: 1000 * 30,
+    gcTime: 1000 * 60 * 5,
   });
 
   const addTodo = useMutation({

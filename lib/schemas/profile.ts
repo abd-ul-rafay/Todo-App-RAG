@@ -1,9 +1,13 @@
-import { z } from "zod";
+import * as yup from "yup";
+
 import { signUpSchema } from "@/lib/schemas/auth";
 
-export const profileSchema = z.object({
-  name: signUpSchema.shape.name,
-  email: z.string().email(),
+const profileSchema = yup.object({
+  name: signUpSchema.fields.name as yup.StringSchema<string>,
+  email: yup
+    .string()
+    .email("Invalid email address")
+    .required("Email is required"),
 });
 
-export type ProfileData = z.infer<typeof profileSchema>;
+export default profileSchema;

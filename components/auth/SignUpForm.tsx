@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/context/AuthContext";
 import { signUpSchema } from "@/lib/schemas/auth";
-import { zodResolver } from "@hookform/resolvers/zod";
+import { yupResolver } from "@hookform/resolvers/yup";
 import {
   Field,
   FieldLabel,
@@ -30,7 +30,7 @@ export function SignUpForm({ setIsSignUp }: ISignUpFormProps) {
     reset,
     formState: { errors, isSubmitting },
   } = useForm<SignUpData>({
-    resolver: zodResolver(signUpSchema),
+    resolver: yupResolver(signUpSchema),
     defaultValues: { name: "", email: "", password: "", confirmPassword: "" },
   });
 

@@ -5,12 +5,12 @@ import * as React from "react";
 import { useRouter } from "next/navigation";
 import { Controller, useForm, SubmitHandler } from "react-hook-form";
 
+import todoSchema from "@/lib/schemas/todo";
 import Todo, { BaseTodo } from "@/types/todo";
 import { Input } from "@/components/ui/input";
-import { todoSchema } from "@/lib/schemas/todo";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/context/AuthContext";
-import { zodResolver } from "@hookform/resolvers/zod";
+import { yupResolver } from "@hookform/resolvers/yup";
 import { Card, CardContent } from "@/components/ui/card";
 import {
   Field,
@@ -45,7 +45,7 @@ export default function TodoForm({
     formState: { isDirty, isSubmitting },
     reset,
   } = useForm<BaseTodo>({
-    resolver: zodResolver(todoSchema),
+    resolver: yupResolver(todoSchema),
     defaultValues: {
       title: "",
       description: "",
