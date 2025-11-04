@@ -3,7 +3,7 @@
 A **Todo App** built with **Next.js**, integrated with **Supabase** for backend services and **Drizzle ORM** for database management.
 It allows users to add, edit, delete, filter, and mark todos as done, with authentication and persistent cloud data.
 State and data management use **React Query** for server state and **Jotai** for lightweight client state.
-The UI is built using **shadcn/ui** and **Tailwind CSS**, and form handling is implemented using **React Hook Form** and **Zod** for validation.
+The UI is built using **shadcn/ui** and **Tailwind CSS**, and form handling is implemented using **React Hook Form** and **Yup** for validation.
 
 ## Features
 
@@ -22,7 +22,7 @@ The UI is built using **shadcn/ui** and **Tailwind CSS**, and form handling is i
 * Drizzle ORM
 * React Query (server state)
 * Jotai (client state)
-* React Hook Form + Zod
+* React Hook Form + Yup
 * Tailwind CSS
 * shadcn/ui
 * TypeScript
