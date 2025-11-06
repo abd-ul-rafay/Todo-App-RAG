@@ -27,9 +27,9 @@ export default function Profile() {
   const { user, signOut } = useAuth();
   const [modelOpen, setModelOpen] = useState(false);
 
-  const handleSignOut = () => {
+  const handleSignOut = async () => {
+    await signOut();
     router.replace("/auth");
-    signOut();
   };
 
   if (!user) {

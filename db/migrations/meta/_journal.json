@@ -29,6 +29,20 @@
       "when": 1761764905400,
       "tag": "0003_chunky_lifeguard",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1762428063370,
+      "tag": "0004_clever_mephistopheles",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1762431778870,
+      "tag": "0005_watery_zuras",
+      "breakpoints": true
     }
   ]
 }

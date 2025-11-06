@@ -7,25 +7,25 @@ The UI is built using **shadcn/ui** and **Tailwind CSS**, and form handling is i
 
 ## Features
 
-* User authentication via Supabase
-* Persistent todos stored in Supabase database
-* Add, edit, delete, and filter todos
-* Mark todos as completed or not
-* Global server state with React Query for todos CRUD
-* Client state with Jotai for UI filtering
-* Profile page for viewing and updating user info
+- User authentication via Supabase
+- Persistent todos stored in Supabase database
+- Add, edit, delete, and filter todos
+- Mark todos as completed or not
+- Global server state with React Query for todos CRUD
+- Client state with Jotai for UI filtering
+- Profile page for viewing and updating user info
 
 ## Tech Stack
 
-* Next.js (App Router)
-* Supabase (Auth and Database)
-* Drizzle ORM
-* React Query (server state)
-* Jotai (client state)
-* React Hook Form + Yup
-* Tailwind CSS
-* shadcn/ui
-* TypeScript
+- Next.js (App Router)
+- Supabase (Auth and Database)
+- Drizzle ORM
+- React Query (server state)
+- Jotai (client state)
+- React Hook Form + Yup
+- Tailwind CSS
+- shadcn/ui
+- TypeScript
 
 ## Installation and Setup
 
@@ -42,11 +42,12 @@ npm install
 
 ### 1. Set environment variables
 
-Create a `.env.local` file and add your Supabase credentials:
+Create a `.env` file and add your Supabase credentials:
 
 ```
 NEXT_PUBLIC_SUPABASE_URL=<your-supabase-url>
 NEXT_PUBLIC_SUPABASE_ANON_KEY=<your-supabase-anon-key>
+SUPABASE_SECRET_KEY=<your-supabase-secret-key>
 SUPABASE_DATABASE_URL=<your-supabase-database-url>
 ```
 
