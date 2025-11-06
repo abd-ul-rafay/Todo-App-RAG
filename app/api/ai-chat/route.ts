@@ -1,0 +1,27 @@
+import { NextRequest, NextResponse } from "next/server";
+
+export async function POST(req: NextRequest) {
+  try {
+    const body = await req.json();
+    const { query, user_id } = body;
+
+    if (!query || !user_id) {
+      return NextResponse.json({ error: "Missing query or user_id" }, { status: 400 });
+    }
+
+    const response = await fetch(
+      "https://nxemgbidfyxmmpuvwrai.supabase.co/functions/v1/rag_todos",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ query, user_id }),
+      }
+    );
+
+    const data = await response.json();
+    return NextResponse.json(data);
+  } catch (err) {
+    console.error(err);
+    return NextResponse.json({ error: "Failed to fetch AI response" }, { status: 500 });
+  }
+}

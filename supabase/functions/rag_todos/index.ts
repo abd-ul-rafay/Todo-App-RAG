@@ -39,13 +39,18 @@ serve(async (req) => {
 
     const todos = matches?.map((m) => m.todos) || [];
 
-    const context =
-      todos.length > 0
-        ? "Here are the user's relevant todos: " + JSON.stringify(todos)
-        : "No relevant todos found for this user.";
+    const systemContent = `
+      You are a professional AI assistant. Use only the todos provided to answer the user's query. Treat the todos as authoritative context fetched by the system; do not ask the user for additional information. 
+
+      ${
+        todos.length > 0
+          ? `Here are the user's relevant todos: ${JSON.stringify(todos)}`
+          : "No relevant todos found for this user. Answer based on this empty list without asking the user for more details."
+      }
+      `.trim();
 
     const messages = [
-      { role: "system", content: context },
+      { role: "system", content: systemContent },
       { role: "user", content: query },
     ];
 
