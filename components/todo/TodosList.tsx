@@ -8,6 +8,7 @@ import { useAuth } from "@/context/AuthContext";
 import Loading from "@/components/common/Loading";
 import TodoItem from "@/components/todo/TodoItem";
 import { todoFilterAtom } from "@/atoms/todoFilterAtom";
+import { todoSearchAtom } from "@/atoms/todoSearchAtom";
 
 export default function TodosList() {
   const { user } = useAuth();
@@ -16,6 +17,7 @@ export default function TodosList() {
   } = useTodos();
 
   const [filter] = useAtom(todoFilterAtom);
+  const [search] = useAtom(todoSearchAtom);
 
   if (!user) {
     return <Loading />;
@@ -25,7 +27,7 @@ export default function TodosList() {
     return <Loading message="Loading todos..." />;
   }
 
-  const filteredTodos = filterTodos(todos, filter);
+  const filteredTodos = filterTodos(todos, filter, search);
 
   return (
     <section>

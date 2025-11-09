@@ -7,8 +7,8 @@ import { LogOut, UserPen } from "lucide-react";
 
 import { useAuth } from "@/context/AuthContext";
 import { Button } from "@/components/ui/button";
-import { InfoItem } from "@/components/InfoItem";
 import Loading from "@/components/common/Loading";
+import { InfoItem } from "@/components/others/InfoItem";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import {
   AlertDialog,

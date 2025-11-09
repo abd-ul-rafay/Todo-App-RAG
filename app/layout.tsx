@@ -3,9 +3,8 @@ import { Poppins } from "next/font/google";
 
 import "@/app/globals.css";
 import Providers from "@/app/providers";
-import Header from "@/components/Header";
+import Header from "@/components/others/Header";
 import { Toaster } from "@/components/ui/sonner";
-import AIChatModal from "@/components/AIChatModel";
 
 const poppins = Poppins({
   weight: "400",
@@ -28,7 +27,6 @@ export default function RootLayout({
         <Providers>
           <Header />
           {children}
-          <AIChatModal />
           <Toaster position="top-center" />
         </Providers>
       </body>

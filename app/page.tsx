@@ -1,6 +1,8 @@
 import TodosList from "@/components/todo/TodosList";
 import TodoFilter from "@/components/todo/TodoFilter";
+import TodoSearch from "@/components/todo/TodoSearch";
 import CreateButton from "@/components/todo/CreateButton";
+import AIChatModal from "@/components/others/AIChatModel";
 
 export default function Home() {
   return (
@@ -10,7 +12,9 @@ export default function Home() {
         <CreateButton />
       </div>
       <TodoFilter />
+      <TodoSearch />
       <TodosList />
+      <AIChatModal />
     </main>
   );
 }

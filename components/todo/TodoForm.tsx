@@ -112,11 +112,11 @@ export default function TodoForm({
                       placeholder="Todo description (optional)"
                       rows={4}
                       className="min-h-24 resize-none"
-                      maxLength={200}
+                      maxLength={500}
                     />
                     <InputGroupAddon align="block-end">
                       <InputGroupText className="tabular-nums">
-                        {(field.value || "").length}/200
+                        {(field.value || "").length}/500
                       </InputGroupText>
                     </InputGroupAddon>
                   </InputGroup>

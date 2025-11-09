@@ -9,8 +9,8 @@ import {
 
 export const todos = pgTable("todos", {
   id: uuid("id").primaryKey().notNull(),
-  title: varchar("title", { length: 25 }).notNull(),
-  description: varchar("description", { length: 200 }),
+  title: varchar("title", { length: 50 }).notNull(),
+  description: varchar("description", { length: 500 }),
   completed: boolean("completed").default(false),
   createdAt: timestamp("created_at", { withTimezone: true })
     .defaultNow()
@@ -21,7 +21,6 @@ export const todos = pgTable("todos", {
   updatedBy: uuid("updated_by"),
   deletedBy: uuid("deleted_by"),
   isDeleted: boolean("is_deleted").default(false).notNull(),
-  status: varchar("status"),
 });
 
 export const todoEmbeddings = pgTable("todo_embeddings", {

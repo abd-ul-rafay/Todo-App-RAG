@@ -8,8 +8,26 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-export function filterTodos(todos: Todo[], filter: TodoFilterType) {
-  if (filter === "active") return todos.filter((t) => !t.completed);
-  if (filter === "completed") return todos.filter((t) => t.completed);
-  return todos;
+export function filterTodos(
+  todos: Todo[],
+  filter: TodoFilterType,
+  search: string
+) {
+  let result = todos;
+
+  if (filter === "active") {
+    result = result.filter((t) => !t.completed);
+  }
+
+  if (filter === "completed") {
+    result = result.filter((t) => t.completed);
+  }
+
+  if (search) {
+    result = result.filter((t) =>
+      t.title.toLowerCase().includes(search.toLowerCase())
+    );
+  }
+
+  return result;
 }

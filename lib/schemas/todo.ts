@@ -5,12 +5,12 @@ const todoSchema = yup.object({
     .string()
     .trim()
     .min(1, "Todo title cannot be empty")
-    .max(25, "Todo title cannot be longer than 25 characters")
+    .max(50, "Todo title cannot be longer than 50 characters")
     .required("Todo title cannot be empty"),
   description: yup
     .string()
     .trim()
-    .max(200, "Description cannot be longer than 200 characters")
+    .max(500, "Description cannot be longer than 500 characters")
     .optional()
     .default(""),
 });

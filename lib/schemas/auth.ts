@@ -16,7 +16,7 @@ export const signUpSchema = yup.object({
     .string()
     .trim()
     .min(2, "Name must be at least 2 characters")
-    .max(25, "Name cannot be more than 25 characters")
+    .max(50, "Name cannot be more than 50 characters")
     .required("Name is required"),
   email: yup
     .string()

@@ -2,7 +2,8 @@ import OpenAI from "npm:openai";
 import { serve } from "https://deno.land/std@0.170.0/http/server.ts";
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm";
 
-import createEmbeddings from "./create_embeddings.ts";
+import { systemInstruction } from "@/consts.ts";
+import createEmbeddings from "@/create_embeddings.ts";
 
 const supabase = createClient(
   Deno.env.get("SUPABASE_URL")!,
@@ -37,15 +38,21 @@ serve(async (req) => {
 
     if (error) throw error;
 
-    const todos = matches?.map((m) => m.todos) || [];
+    const todos = matches?.map((m) => m.todo_data) || [];
+    const todoIds = todos.map((t) => t.id);
+
+    if (todoIds.length > 0) {
+      console.log("☑️ Fetched todo IDs:", todoIds);
+    } else {
+      console.log("📭 No todos fetched");
+    }
 
     const systemContent = `
-      You are a professional AI assistant. Use only the todos provided to answer the user's query. Treat the todos as authoritative context fetched by the system; do not ask the user for additional information. 
-
+      ${systemInstruction}
       ${
         todos.length > 0
-          ? `Here are the user's relevant todos: ${JSON.stringify(todos)}`
-          : "No relevant todos found for this user. Answer based on this empty list without asking the user for more details."
+          ? `User's relevant todos: ${JSON.stringify(todos)}`
+          : "No relevant todos were found. Respond using this empty list and do not ask for more details."
       }
       `.trim();
 

@@ -1,9 +1,7 @@
 export default function prepareEmbeddingsInput(todo) {
-  if (!todo) return "";
-
   const title = todo.title;
-  const description = todo.description || "No description";
-  const status = `Status: ${todo.completed ? "completed" : "active"}`;
+  const description = todo.description || "Not provided";
+  const status = todo.completed ? "Completed" : "Active";
 
-  return `Todo: ${title} - ${description} - ${status}`;
+  return `Todo is "${title}", Description is "${description}" and Status is "${status}"`;
 }
