@@ -1,20 +1,18 @@
-import OpenAI from "npm:openai";
-
-const client = new OpenAI({
-  apiKey: Deno.env.get("OPENAI_API_KEY"),
-});
-
 export default async function createEmbeddings(
   text: string
 ): Promise<number[]> {
-  if (!text) throw new Error("No text provided for embeddings");
-
-  const response = await client.embeddings.create({
-    model: "text-embedding-3-small",
-    input: text,
+  const response = await fetch("https://api.voyageai.com/v1/embeddings", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${Deno.env.get("VOYAGE_API_KEY")}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      model: "voyage-lite-02-instruct",
+      input: text,
+    }),
   });
 
-  const embedding = response.data[0].embedding;
-
-  return embedding;
+  const data = await response.json();
+  return data.data[0].embedding;
 }

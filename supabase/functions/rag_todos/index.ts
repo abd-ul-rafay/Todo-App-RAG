@@ -24,8 +24,7 @@ serve(async (req) => {
       );
     }
 
-    // const queryEmbedding = await createEmbeddings(query);
-    const queryEmbedding = Array.from({ length: 1536 }, () => Math.random()); // dummy for now
+    const queryEmbedding = await createEmbeddings(query);
 
     const { data: matches, error } = await supabase.rpc(
       "match_todo_embeddings",
@@ -39,12 +38,16 @@ serve(async (req) => {
     if (error) throw error;
 
     const todos = matches?.map((m) => m.todo_data) || [];
-    const todoIds = todos.map((t) => t.id);
 
-    if (todoIds.length > 0) {
-      console.log("☑️ Fetched todo IDs:", todoIds);
+    const todosWithSimilarity =
+      matches?.map((m) => ({
+        [m.todo_data.id]: Number(m.similarity.toFixed(3)),
+      })) || [];
+
+    if (todosWithSimilarity.length > 0) {
+      console.log("✅ Fetched todos:", JSON.stringify(todosWithSimilarity));
     } else {
-      console.log("📭 No todos fetched");
+      console.log("⭕ No todos fetched");
     }
 
     const systemContent = `

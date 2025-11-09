@@ -57,6 +57,13 @@
       "when": 1762511564105,
       "tag": "0007_black_diamondback",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1762716258272,
+      "tag": "0008_chilly_shape",
+      "breakpoints": true
     }
   ]
 }

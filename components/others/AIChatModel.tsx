@@ -125,12 +125,12 @@ export default function AIChatModal() {
                 )}
               />
               {isSubmitting && (
-                <p className="text-sm pt-4 pb-1 animate-pulse">Generating response...</p>
+                <p className="text-sm pt-4 pb-1 animate-pulse">
+                  Generating response...
+                </p>
               )}
               {answer && !isSubmitting && (
-                <div className="prose prose-sm text-sm mt-4 p-3 border rounded-md max-h-64 overflow-y-auto">
-                  <ReactMarkdown>{answer}</ReactMarkdown>
-                </div>
+                <div className="pt-4" dangerouslySetInnerHTML={{ __html: answer }} />
               )}
             </FieldGroup>
           </form>

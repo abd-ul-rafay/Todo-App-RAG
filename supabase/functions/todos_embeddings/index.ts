@@ -14,8 +14,7 @@ serve(async (req) => {
 
     if (!todo.is_deleted) {
       input = prepareEmbeddingsInput(todo);
-      // const embedding = await createEmbeddings(input);
-      const embedding = Array.from({ length: 1536 }, () => Math.random());
+      const embedding = await createEmbeddings(input);
       await upsertEmbedding(id, todo.created_by, embedding);
     } else {
       await deleteEmbedding(id);
