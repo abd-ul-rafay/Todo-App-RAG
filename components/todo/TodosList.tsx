@@ -19,12 +19,8 @@ export default function TodosList() {
   const [filter] = useAtom(todoFilterAtom);
   const [search] = useAtom(todoSearchAtom);
 
-  if (!user) {
-    return <Loading />;
-  }
-
-  if (isLoading) {
-    return <Loading message="Loading todos..." />;
+  if (!user || isLoading) {
+    return <Loading type="todo" />;
   }
 
   const filteredTodos = filterTodos(todos, filter, search);

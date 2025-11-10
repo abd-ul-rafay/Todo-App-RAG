@@ -23,7 +23,7 @@ const EditHandler = ({ todo }: IEditHandlerProps) => {
   };
 
   if (!user) {
-    return <Loading />;
+    return <Loading type="editTodo" />;
   }
 
   return (

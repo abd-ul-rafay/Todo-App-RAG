@@ -33,7 +33,7 @@ export default function Profile() {
   };
 
   if (!user) {
-    return <Loading />;
+    return <Loading type="profile" />;
   }
 
   return (

@@ -64,7 +64,7 @@ export default function EditProfile() {
   };
 
   if (loading) {
-    return <Loading />;
+    return <Loading type="profileEdit" />;
   }
 
   return (

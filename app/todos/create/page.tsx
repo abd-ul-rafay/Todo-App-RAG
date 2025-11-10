@@ -19,7 +19,7 @@ export default function CreateTodo() {
   };
 
   if (!user) {
-    return <Loading />;
+    return <Loading type="createTodo" />;
   }
 
   return (
