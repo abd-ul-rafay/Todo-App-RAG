@@ -16,7 +16,7 @@ const client = new OpenAI({
 
 serve(async (req) => {
   try {
-    const { query, user_id } = await req.json();
+    const { query, user_id, conversation = [] } = await req.json();
     if (!query || !user_id) {
       return new Response(
         JSON.stringify({ error: "Missing query or user_id" }),
@@ -61,8 +61,11 @@ serve(async (req) => {
 
     const messages = [
       { role: "system", content: systemContent },
+      ...conversation, 
       { role: "user", content: query },
     ];
+
+    console.log(messages);
 
     const completion = await client.chat.completions.create({
       model: "gpt-4o-mini",

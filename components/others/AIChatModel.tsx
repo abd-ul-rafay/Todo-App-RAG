@@ -2,11 +2,11 @@
 
 import { toast } from "sonner";
 import { useState } from "react";
-import ReactMarkdown from "react-markdown";
-import { Bot, SendHorizontal } from "lucide-react";
+import { Bot, Loader, SendHorizontal } from "lucide-react";
 import { useForm, Controller, SubmitHandler } from "react-hook-form";
 
 import Prompt from "@/types/prompt";
+import Message from "@/types/message";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/context/AuthContext";
 import { Button } from "@/components/ui/button";
@@ -25,7 +25,7 @@ import {
 export default function AIChatModal() {
   const { user } = useAuth();
   const [open, setOpen] = useState(false);
-  const [answer, setAnswer] = useState("");
+  const [messages, setMessages] = useState<Message[]>([]);
 
   const {
     control,
@@ -34,9 +34,7 @@ export default function AIChatModal() {
     reset,
   } = useForm<Prompt>({
     resolver: yupResolver(promptSchema),
-    defaultValues: {
-      query: "",
-    },
+    defaultValues: { query: "" },
   });
 
   const onSubmit: SubmitHandler<Prompt> = async (values) => {
@@ -45,21 +43,26 @@ export default function AIChatModal() {
       return;
     }
 
-    setAnswer("");
+    const newUserMessage: Message = { role: "user", content: values.query };
+    setMessages((prev) => [...prev, newUserMessage]);
 
     try {
       const res = await fetch("/api/ai-chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ query: values.query, user_id: user.id }),
+        body: JSON.stringify({
+          query: values.query,
+          user_id: user.id,
+          conversation: messages,
+        }),
       });
 
-      if (!res.ok) {
-        throw new Error("Failed to fetch AI response");
-      }
+      if (!res.ok) throw new Error("Failed to fetch AI response");
 
       const data = await res.json();
-      setAnswer(data.answer || "No response from AI");
+
+      const newAIMessage: Message = { role: "assistant", content: data.answer };
+      setMessages((prev) => [...prev, newAIMessage]);
     } catch (err) {
       console.error(err);
       toast.error("Failed to fetch AI response");
@@ -72,7 +75,7 @@ export default function AIChatModal() {
     setOpen(value);
     if (!value) {
       reset();
-      setAnswer("");
+      setMessages([]);
     }
   };
 
@@ -99,6 +102,24 @@ export default function AIChatModal() {
             </DialogDescription>
           </DialogHeader>
 
+          <div className="h-64 overflow-y-auto border p-2 mb-2 rounded">
+            {messages.map((msg, i) => (
+              <div
+                key={i}
+                className={`mb-2 ${
+                  msg.role === "user" ? "text-right" : "text-left"
+                }`}
+              >
+                <div
+                  className="inline-block p-2 rounded bg-secondary"
+                  dangerouslySetInnerHTML={{
+                    __html: msg.content ?? "No response!",
+                  }}
+                />
+              </div>
+            ))}
+          </div>
+
           <form onSubmit={handleSubmit(onSubmit)}>
             <FieldGroup>
               <Controller
@@ -114,7 +135,11 @@ export default function AIChatModal() {
                         autoComplete="off"
                       />
                       <Button type="submit" size="icon" disabled={isSubmitting}>
-                        <SendHorizontal />
+                        {isSubmitting ? (
+                          <Loader className="animate-spin" />
+                        ) : (
+                          <SendHorizontal />
+                        )}
                       </Button>
                     </div>
 
@@ -124,14 +149,6 @@ export default function AIChatModal() {
                   </Field>
                 )}
               />
-              {isSubmitting && (
-                <p className="text-sm pt-4 pb-1 animate-pulse">
-                  Generating response...
-                </p>
-              )}
-              {answer && !isSubmitting && (
-                <div className="pt-4" dangerouslySetInnerHTML={{ __html: answer }} />
-              )}
             </FieldGroup>
           </form>
         </DialogContent>

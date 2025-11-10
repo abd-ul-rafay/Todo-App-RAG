@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const { query, user_id } = body;
+    const { query, user_id, conversation = [] } = body;
 
     if (!query || !user_id) {
       return NextResponse.json(
@@ -20,7 +20,7 @@ export async function POST(req: NextRequest) {
           "Content-Type": "application/json",
           Authorization: `Bearer ${process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY}`,
         },
-        body: JSON.stringify({ query, user_id }),
+        body: JSON.stringify({ query, user_id, conversation }),
       }
     );
 
