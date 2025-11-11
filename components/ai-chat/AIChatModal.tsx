@@ -35,7 +35,12 @@ export default function AIChatModal() {
     }
 
     const newUserMessage: Message = { role: "user", content: query };
-    setMessages((prev) => [...prev, newUserMessage]);
+    const tempLoadingMessage: Message = {
+      role: "assistant",
+      content: "Generating response...",
+    };
+
+    setMessages((prev) => [...prev, newUserMessage, tempLoadingMessage]);
     setLoading(true);
 
     try {
@@ -49,11 +54,29 @@ export default function AIChatModal() {
         }),
       });
 
-      if (!res.ok) throw new Error("Failed to fetch AI response");
+      if (!res.ok || !res.body) throw new Error("Failed to fetch AI response");
 
-      const data = await res.json();
-      const newAIMessage: Message = { role: "assistant", content: data.answer };
-      setMessages((prev) => [...prev, newAIMessage]);
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      let partial = "";
+
+      setMessages((prev) => {
+        const updated = [...prev];
+        updated.pop(); // remove "Loading..."
+        updated.push({ role: "assistant", content: partial }); 
+        return updated;
+      });
+
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        partial += decoder.decode(value);
+        setMessages((prev) => {
+          const updated = [...prev];
+          updated[updated.length - 1] = { role: "assistant", content: partial };
+          return updated;
+        });
+      }
     } catch (err) {
       console.error(err);
       toast.error("Failed to fetch AI response");

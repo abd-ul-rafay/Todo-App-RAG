@@ -24,8 +24,13 @@ export async function POST(req: NextRequest) {
       }
     );
 
-    const data = await response.json();
-    return NextResponse.json(data);
+    if (!response.body) {
+      return new Response("No stream found", { status: 500 });
+    }
+
+    return new Response(response.body, {
+      headers: { "Content-Type": "text/plain; charset=utf-8" },
+    });
   } catch (err) {
     console.error(err);
     return NextResponse.json(
