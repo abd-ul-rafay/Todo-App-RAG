@@ -1,31 +1,30 @@
 # Todo App
 
-A **Todo App** built with **Next.js**, integrated with **Supabase** for backend services and **Drizzle ORM** for database management.
-It allows users to add, edit, delete, filter, and mark todos as done, with authentication and persistent cloud data.
-State and data management use **React Query** for server state and **Jotai** for lightweight client state.
-The UI is built using **shadcn/ui** and **Tailwind CSS**, and form handling is implemented using **React Hook Form** and **Yup** for validation.
+A Todo App built with **Next.js** and integrated with **Supabase**, allowing users to add, edit, delete, filter, and mark todos as done, query AI about their todos, with authentication and persistent data.
 
 ## Features
 
-- User authentication via Supabase
-- Persistent todos stored in Supabase database
-- Add, edit, delete, and filter todos
-- Mark todos as completed or not
-- Global server state with React Query for todos CRUD
-- Client state with Jotai for UI filtering
-- Profile page for viewing and updating user info
+* User authentication via Supabase
+* Persistent todos stored in Supabase database
+* Add, edit, delete, and filter todos
+* Mark todos as completed or not
+* Global server state with React Query for todos CRUD
+* Client state with Jotai for UI filtering
+* Profile page for viewing and updating user info
+* RAG Queries where users can ask anything, fetch relevant todos, and get AI-generated responses
 
 ## Tech Stack
 
-- Next.js (App Router)
-- Supabase (Auth and Database)
-- Drizzle ORM
-- React Query (server state)
-- Jotai (client state)
-- React Hook Form + Yup
-- Tailwind CSS
-- shadcn/ui
-- TypeScript
+* Next.js (App Router)
+* Supabase (Auth, Database & Functions)
+* Drizzle ORM
+* React Query (server state)
+* Jotai (client state)
+* React Hook Form + Yup
+* Tailwind CSS
+* shadcn/ui
+* TypeScript
+* OpenAI API
 
 ## Installation and Setup
 
@@ -51,10 +50,18 @@ SUPABASE_SECRET_KEY=<your-supabase-secret-key>
 SUPABASE_DATABASE_URL=<your-supabase-database-url>
 ```
 
+Also, create a .env in supabase/functions with these server-side variables:
+
+```
+SUPABASE_URL=<your-supabase-url>
+SUPABASE_SERVICE_ROLE_KEY=<your-supabase-service-role-key>
+OPENAI_API_KEY=<your-openai-api-key>
+```
+
 ### 2. Run database migrations (Drizzle)
 
 ```bash
-npm run db:push
+npm run db:migrate
 ```
 
 ### 3. Start the development server
