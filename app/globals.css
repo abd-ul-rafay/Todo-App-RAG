@@ -119,3 +119,24 @@
     @apply bg-background text-foreground;
   }
 }
+
+.ai-content h2 {
+  @apply text-xl font-semibold mt-3 mb-1.5;
+}
+
+.ai-content h3 {
+  @apply text-lg font-semibold mt-2 mb-1;
+}
+
+.ai-content p {
+  @apply my-2;
+}
+.ai-content ul {
+  @apply list-disc ml-5 my-2;
+}
+.ai-content li {
+  @apply mb-1;
+}
+.ai-content strong {
+  @apply font-semibold;
+}

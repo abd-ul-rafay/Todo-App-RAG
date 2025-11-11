@@ -1,4 +1,3 @@
-import moment from "moment";
 import { v4 as uuidv4 } from "uuid";
 import { NextResponse } from "next/server";
 import { and, desc, eq } from "drizzle-orm";
@@ -43,49 +42,4 @@ export async function POST(req: Request) {
 
   await db.insert(todos).values(newTodo);
   return NextResponse.json({ data: newTodo });
-}
-
-export async function PUT(req: Request) {
-  const body = await req.json();
-  const { id, updatedBy, title, description, completed } = body;
-
-  if (!id) {
-    return NextResponse.json({ error: "Missing todo id" }, { status: 400 });
-  }
-
-  await db
-    .update(todos)
-    .set({
-      title,
-      description,
-      completed,
-      updatedBy,
-      updatedAt: moment().toDate(),
-    })
-    .where(eq(todos.id, id));
-
-  return NextResponse.json({ success: true });
-}
-
-export async function DELETE(req: Request) {
-  const body = await req.json();
-  const { id, deletedBy } = body;
-
-  if (!id || !deletedBy) {
-    return NextResponse.json(
-      { error: "Missing id or deletedBy" },
-      { status: 400 }
-    );
-  }
-
-  await db
-    .update(todos)
-    .set({
-      isDeleted: true,
-      deletedAt: moment().toDate(),
-      deletedBy,
-    })
-    .where(eq(todos.id, id));
-
-  return NextResponse.json({ success: true });
 }

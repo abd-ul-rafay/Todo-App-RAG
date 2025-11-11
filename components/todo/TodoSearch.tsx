@@ -15,8 +15,8 @@ export default function TodoSearch() {
       <input
         value={search}
         onChange={(e) => setSearch(e.target.value)}
-        placeholder="Search todos by title"
-        className="w-full bg-inherit border-none outline-none focus:outline-none focus:ring-0 p-1"
+        placeholder="Search by title or description"
+        className="w-full bg-inherit placeholder:text-muted-foreground border-none outline-none focus:outline-none focus:ring-0 p-1"
       />
     </Card>
   );

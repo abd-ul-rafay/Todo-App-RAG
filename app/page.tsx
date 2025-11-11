@@ -2,7 +2,7 @@ import TodosList from "@/components/todo/TodosList";
 import TodoFilter from "@/components/todo/TodoFilter";
 import TodoSearch from "@/components/todo/TodoSearch";
 import CreateButton from "@/components/todo/CreateButton";
-import AIChatModal from "@/components/others/AIChatModel";
+import AIChatModal from "@/components/ai-chat/AIChatModal";
 
 export default function Home() {
   return (

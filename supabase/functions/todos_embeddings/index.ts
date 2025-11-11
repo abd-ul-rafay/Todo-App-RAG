@@ -6,18 +6,18 @@ import { upsertEmbedding, deleteEmbedding } from "@/db_services.ts";
 
 serve(async (req) => {
   try {
-    const { todo } = await req.json();
+    const { todo, op } = await req.json();
     if (!todo) throw new Error("Missing todo in request");
 
     const id = todo.id;
     let input = "";
 
-    if (!todo.is_deleted) {
+    if (todo.is_deleted || op === "DELETE") {
+      await deleteEmbedding(id);
+    } else {
       input = prepareEmbeddingsInput(todo);
       const embedding = await createEmbeddings(input);
       await upsertEmbedding(id, todo.created_by, embedding);
-    } else {
-      await deleteEmbedding(id);
     }
 
     console.log(

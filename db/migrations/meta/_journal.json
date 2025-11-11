@@ -64,6 +64,13 @@
       "when": 1762716258272,
       "tag": "0008_chilly_shape",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1762785168701,
+      "tag": "0009_bumpy_nomad",
+      "breakpoints": true
     }
   ]
 }

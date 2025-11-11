@@ -17,6 +17,7 @@ const client = new OpenAI({
 serve(async (req) => {
   try {
     const { query, user_id, conversation = [] } = await req.json();
+
     if (!query || !user_id) {
       return new Response(
         JSON.stringify({ error: "Missing query or user_id" }),
@@ -29,7 +30,7 @@ serve(async (req) => {
     const { data: matches, error } = await supabase.rpc(
       "match_todo_embeddings",
       {
-        user_id_filter: user_id,
+        user_id: user_id,
         query_vector: queryEmbedding,
         match_count: 5,
       }
@@ -37,35 +38,38 @@ serve(async (req) => {
 
     if (error) throw error;
 
-    const todos = matches?.map((m) => m.todo_data) || [];
+    const todos = matches?.map((m) => m.todos) || [];
 
     const todosWithSimilarity =
-      matches?.map((m) => ({
-        [m.todo_data.id]: Number(m.similarity.toFixed(3)),
-      })) || [];
+      matches?.map(
+        (m) => `${[m.todos.title]}: ${Number(m.similarity.toFixed(3))}`
+      ) || [];
 
     if (todosWithSimilarity.length > 0) {
-      console.log("✅ Fetched todos:", JSON.stringify(todosWithSimilarity));
+      console.log(
+        `✅ Query: ${query} | Fetched todos: ${JSON.stringify(
+          todosWithSimilarity
+        )}`
+      );
     } else {
-      console.log("⭕ No todos fetched");
+      console.log(`⭕ Query: ${query} | No todos fetched`);
     }
 
     const systemContent = `
       ${systemInstruction}
       ${
         todos.length > 0
-          ? `User's relevant todos: ${JSON.stringify(todos)}`
-          : "No relevant todos were found. Respond using this empty list and do not ask for more details."
+          ? `User's relevant todos: ${JSON.stringify(todos)}.`
+          : "No relevant todos were found."
       }
+      There maybe more todos. Inform the user that there may be additional todos not included here.
       `.trim();
 
     const messages = [
       { role: "system", content: systemContent },
-      ...conversation, 
+      ...conversation,
       { role: "user", content: query },
     ];
-
-    console.log(messages);
 
     const completion = await client.chat.completions.create({
       model: "gpt-4o-mini",

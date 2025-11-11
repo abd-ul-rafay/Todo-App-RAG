@@ -42,7 +42,7 @@ export const useTodos = () => {
     mutationFn: async (updatedTodo: Partial<Todo>) => {
       if (!userId) throw new Error("User not logged in");
 
-      await fetch("/api/todos", {
+      await fetch(`/api/todos/${updatedTodo.id}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...updatedTodo, updatedBy: userId }),
@@ -71,7 +71,7 @@ export const useTodos = () => {
     mutationFn: async (id: string) => {
       if (!userId) throw new Error("User not logged in");
 
-      await fetch("/api/todos", {
+      await fetch(`/api/todos/${id}`, {
         method: "DELETE",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ id, deletedBy: userId }),

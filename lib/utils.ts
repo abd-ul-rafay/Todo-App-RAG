@@ -24,8 +24,11 @@ export function filterTodos(
   }
 
   if (search) {
-    result = result.filter((t) =>
-      t.title.toLowerCase().includes(search.toLowerCase())
+    const keyword = search.toLowerCase();
+    result = result.filter(
+      (t) =>
+        t.title.toLowerCase().includes(keyword) ||
+        (t.description || "").toLowerCase().includes(keyword)
     );
   }
 

@@ -38,9 +38,10 @@ export default function TodoItem({ todo }: ITodoItemProps) {
             <Button
               variant="ghost"
               size="icon"
-              onClick={toggleCompleted}
               isLoading={editLoading}
+              onClick={toggleCompleted}
               className="h-auto w-auto p-0 cursor-pointer"
+              title={todo.completed ? "Mark as undone" : "Mark as done"}
               aria-label={todo.completed ? "Mark as undone" : "Mark as done"}
             >
               {!editLoading &&
