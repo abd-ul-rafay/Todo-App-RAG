@@ -1,6 +1,5 @@
 import {
   uuid,
-  jsonb,
   vector,
   pgTable,
   varchar,
@@ -28,14 +27,4 @@ export const todoEmbeddings = pgTable("todo_embeddings", {
   todo_id: uuid("todo_id").primaryKey().notNull(),
   createdBy: uuid("created_by").notNull(),
   embedding: vector("embedding", { dimensions: 1536 }).notNull(),
-});
-
-export const aiChats = pgTable("ai_chats", {
-  id: uuid("id").primaryKey().notNull(),
-  userId: uuid("user_id").notNull(),
-  messages: jsonb("messages").notNull(), 
-  createdAt: timestamp("created_at", { withTimezone: true })
-    .defaultNow()
-    .notNull(),
-  updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow(),
 });

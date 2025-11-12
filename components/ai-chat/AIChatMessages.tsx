@@ -21,7 +21,9 @@ export default function AIChatMessages({ messages }: IAIChatMessagesProps) {
           className={`mb-2 ${msg.role === "user" ? "text-right" : "text-left"}`}
         >
           <div
-            className="inline-block p-2 rounded bg-secondary text-sm ai-content"
+            className={`inline-block p-2 rounded bg-secondary text-sm ai-content ${
+              msg.role === "assistant" && "w-full"
+            }`}
             dangerouslySetInnerHTML={{ __html: msg.content ?? "No response!" }}
           />
         </div>

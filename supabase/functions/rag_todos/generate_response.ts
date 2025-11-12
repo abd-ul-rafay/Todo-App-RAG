@@ -1,4 +1,5 @@
 import OpenAI from "npm:openai";
+
 import { systemInstruction } from "@/consts.ts";
 
 const client = new OpenAI({

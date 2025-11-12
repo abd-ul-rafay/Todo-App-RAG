@@ -1,20 +1,7 @@
-import OpenAI from "npm:openai";
 import { serve } from "https://deno.land/std@0.170.0/http/server.ts";
-import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm";
 
 import fetchTodos from "@/fetch_todos.ts";
-import { systemInstruction } from "@/consts.ts";
-import createEmbeddings from "@/create_embeddings.ts";
 import generateResponse from "@/generate_response.ts";
-
-const supabase = createClient(
-  Deno.env.get("SUPABASE_URL")!,
-  Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!
-);
-
-const client = new OpenAI({
-  apiKey: Deno.env.get("OPENAI_API_KEY"),
-});
 
 serve(async (req) => {
   try {
