@@ -5,7 +5,7 @@ export default function prepareEmbeddingsInput(todo) {
   const title = todo.title;
   const description = todo.description || "not provided";
   const status = todo.completed ? "completed" : "active";
-  const createdAt = moment(todo.created_at).format("MMMM Do YYYY, h:mm a");
+  const createdAt = moment(todo.created_at).format("MMMM Do YYYY");
 
   return `Todo is ${title}, 
     description is ${description}, 
