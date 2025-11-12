@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Edit, Trash2 } from "lucide-react";
+import { Edit, Loader2, Trash2 } from "lucide-react";
 
 import { useTodos } from "@/hooks/uesTodos";
 import { Button } from "@/components/ui/button";
@@ -32,7 +32,8 @@ export default function TodoActions({ todoId, completed }: ITodoActionsProps) {
     router.push(`/todos/${todoId}/edit`);
   };
 
-  const handleDelete = async () => {
+  const handleDelete = async (event: React.MouseEvent<HTMLButtonElement>) => {
+    event.preventDefault();
     await deleteTodo.mutateAsync(todoId);
     setModelOpen(false);
   };
@@ -65,7 +66,13 @@ export default function TodoActions({ todoId, completed }: ITodoActionsProps) {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancel</AlertDialogCancel>
-            <AlertDialogAction onClick={handleDelete}>
+            <AlertDialogAction
+              disabled={deleteTodo.isPending}
+              onClick={handleDelete}
+            >
+              {deleteTodo.isPending && (
+                <Loader2 className="w-4 h-4 animate-spin" />
+              )}
               Yes, delete
             </AlertDialogAction>
           </AlertDialogFooter>
