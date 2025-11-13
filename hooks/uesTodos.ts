@@ -2,7 +2,7 @@ import Todo from "@/types/todo";
 import { useAuth } from "@/context/AuthContext";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 
-export const useTodos = () => {
+const useTodos = () => {
   const queryClient = useQueryClient();
   const { user } = useAuth();
   const userId = user?.id;
@@ -84,3 +84,5 @@ export const useTodos = () => {
 
   return { todosQuery, addTodo, editTodo, deleteTodo };
 };
+
+export default useTodos;

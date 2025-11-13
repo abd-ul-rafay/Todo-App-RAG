@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Edit, Loader2, Trash2 } from "lucide-react";
 
-import { useTodos } from "@/hooks/uesTodos";
+import useTodos from "@/hooks/uesTodos";
 import { Button } from "@/components/ui/button";
 import {
   AlertDialog,
