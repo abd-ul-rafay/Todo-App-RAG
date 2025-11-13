@@ -1,11 +1,7 @@
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm";
 
+import { supabase } from "@/clients.ts";
 import createEmbeddings from "@/create_embeddings.ts";
-
-const supabase = createClient(
-  Deno.env.get("SUPABASE_URL")!,
-  Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!
-);
 
 export default async function fetchTodos(user_id: string, query: string) {
   const queryEmbedding = await createEmbeddings(query);

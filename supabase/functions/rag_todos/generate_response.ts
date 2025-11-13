@@ -1,12 +1,15 @@
 import OpenAI from "npm:openai";
 
+import { openai } from "@/clients.ts";
 import { systemInstruction } from "@/consts.ts";
+import saveChatMessage from "@/save_message.ts";
 
-const client = new OpenAI({
-  apiKey: Deno.env.get("OPENAI_API_KEY"),
-});
-
-export default async function generateResponse(query, conversation = [], todos = []) {
+export default async function generateResponse(
+  query,
+  conversation = [],
+  todos = [],
+  userId: string
+) {
   const systemContent = `
     ${systemInstruction}
     ${
@@ -23,19 +26,33 @@ export default async function generateResponse(query, conversation = [], todos =
     { role: "user", content: query },
   ];
 
-  const stream = await client.chat.completions.create({
+  const stream = await openai.chat.completions.create({
     model: "gpt-4o-mini",
     messages,
     stream: true,
   });
 
   const encoder = new TextEncoder();
+  let fullResponse = "";
+
   const readableStream = new ReadableStream({
     async start(controller) {
       for await (const chunk of stream) {
         const text = chunk.choices[0].delta?.content;
-        if (text) controller.enqueue(encoder.encode(text));
+        if (text) {
+          fullResponse += text;
+          controller.enqueue(encoder.encode(text));
+        }
       }
+
+      if (fullResponse) {
+        try {
+          await saveChatMessage(userId, "assistant", fullResponse);
+        } catch (err) {
+          console.error("Failed to save AI message:", err);
+        }
+      }
+
       controller.close();
     },
   });
