@@ -1,4 +1,3 @@
-// pages/api/ai-chat/messages.ts
 import { NextRequest, NextResponse } from "next/server";
 
 import { asc, eq } from "drizzle-orm";
