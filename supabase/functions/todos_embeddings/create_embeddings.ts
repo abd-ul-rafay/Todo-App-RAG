@@ -1,11 +1,9 @@
-import OpenAI from "npm:openai";
+import { openai } from "@/clients.ts";
 
-const client = new OpenAI({
-  apiKey: Deno.env.get("OPENAI_API_KEY"),
-});
-
-export default async function createEmbeddings(text: string): Promise<number[]> {
-  const response = await client.embeddings.create({
+export default async function createEmbeddings(
+  text: string
+): Promise<number[]> {
+  const response = await openai.embeddings.create({
     model: "text-embedding-3-small",
     input: text,
   });

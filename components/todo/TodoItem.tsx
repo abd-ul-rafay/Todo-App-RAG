@@ -6,7 +6,7 @@ import { CheckCircle2, Circle } from "lucide-react";
 
 import Todo from "@/types/todo";
 import { cn } from "@/lib/utils";
-import { useTodos } from "@/hooks/uesTodos";
+import useTodos from "@/hooks/uesTodos";
 import { Button } from "@/components/ui/button";
 import TodoActions from "@/components/todo/TodoActions";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";

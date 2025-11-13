@@ -15,7 +15,7 @@ export default function AIChatMessages({ messages }: IAIChatMessagesProps) {
 
   return (
     <div className="h-64 overflow-y-auto p-2 mb-2">
-      {messages.map((msg, i) => (
+      {messages.length > 0 ? messages.map((msg, i) => (
         <div
           key={i}
           className={`mb-2 ${msg.role === "user" ? "text-right" : "text-left"}`}
@@ -27,7 +27,7 @@ export default function AIChatMessages({ messages }: IAIChatMessagesProps) {
             dangerouslySetInnerHTML={{ __html: msg.content ?? "No response!" }}
           />
         </div>
-      ))}
+      )) : <p className="flex justify-center items-center h-full text-muted-foreground">Your messages will be displayed here</p>}
       <div ref={messagesEndRef} />
     </div>
   );

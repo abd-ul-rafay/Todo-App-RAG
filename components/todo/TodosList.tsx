@@ -2,8 +2,8 @@
 
 import { useAtom } from "jotai";
 
+import useTodos from "@/hooks/uesTodos";
 import { filterTodos } from "@/lib/utils";
-import { useTodos } from "@/hooks/uesTodos";
 import { useAuth } from "@/context/AuthContext";
 import Loading from "@/components/common/Loading";
 import TodoItem from "@/components/todo/TodoItem";

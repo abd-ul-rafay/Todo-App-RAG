@@ -71,6 +71,13 @@
       "when": 1762785168701,
       "tag": "0009_bumpy_nomad",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1763015648382,
+      "tag": "0010_flawless_living_tribunal",
+      "breakpoints": true
     }
   ]
 }
