@@ -11,7 +11,7 @@ A Todo App built with **Next.js** and integrated with **Supabase**, allowing use
 * Global server state with React Query for todos CRUD
 * Client state with Jotai for UI filtering
 * Profile page for viewing and updating user info
-* RAG Queries where users can ask anything, fetch relevant todos, and get AI-generated responses
+* RAG based Queries, fetch relevant todos, and get AI-generated responses
 
 ## Tech Stack
 
@@ -22,7 +22,7 @@ A Todo App built with **Next.js** and integrated with **Supabase**, allowing use
 * Jotai (client state)
 * React Hook Form + Yup
 * Tailwind CSS
-* shadcn/ui
+* Shadcn/ui
 * TypeScript
 * OpenAI API
 
@@ -33,7 +33,7 @@ A Todo App built with **Next.js** and integrated with **Supabase**, allowing use
 git clone https://github.com/abdulrafay-mergestack/todo-app-next.git
 
 # Navigate into the project directory
-cd todo-app
+cd todo-app-next
 
 # Install dependencies
 npm install

@@ -8,10 +8,10 @@ export default interface Todo extends BaseTodo {
   id: string;
   completed: boolean;
   createdAt: string;
-  updatedAt?: string;
-  deletedAt?: string;
+  updatedAt: string | null;
+  deletedAt: string | null;
   createdBy: string;
-  updatedBy?: string;
-  deletedBy?: string;
+  updatedBy: string | null;
+  deletedBy: string | null;
   isDeleted: boolean;
 }

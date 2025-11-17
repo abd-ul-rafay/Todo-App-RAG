@@ -20,9 +20,7 @@ export async function getTodoById(id: string): Promise<Todo | null> {
     description: item.description ?? "",
     completed: item.completed ?? false,
     createdAt: item.createdAt?.toString(),
-    updatedAt: item.updatedAt?.toString() ?? undefined,
-    deletedAt: item.deletedAt?.toString() ?? undefined,
-    updatedBy: item.updatedBy ?? undefined,
-    deletedBy: item.deletedBy ?? undefined,
+    updatedAt: item.updatedAt?.toString() ?? null,
+    deletedAt: item.deletedAt?.toString() ?? null,
   };
 }

@@ -10,7 +10,7 @@ export async function PUT(
   context: { params: Promise<{ id: string }> }
 ) {
   const { params } = context;
-  const { id } = await params; 
+  const { id } = await params;
 
   const body = await req.json();
   const { title, description, completed, updatedBy } = body;
@@ -34,7 +34,7 @@ export async function DELETE(
   context: { params: Promise<{ id: string }> }
 ) {
   const { params } = context;
-  const { id } = await params; 
+  const { id } = await params;
 
   const body = await req.json();
   const { deletedBy } = body;
