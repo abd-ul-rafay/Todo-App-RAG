@@ -1,7 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
+import { useRouter } from "next/navigation";
+import { useAuth } from "@/context/AuthContext";
 import { SignInForm } from "@/components/auth/SignInForm";
 import { SignUpForm } from "@/components/auth/SignUpForm";
 import {
@@ -13,7 +15,15 @@ import {
 } from "@/components/ui/card";
 
 export default function AuthPage() {
+  const router = useRouter();
+  const { user } = useAuth();
   const [isSignUp, setIsSignUp] = useState(false);
+
+  useEffect(() => {
+    if (user) {
+      router.push("/");
+    }
+  });
 
   return (
     <main className="mx-auto mt-10 max-w-md px-4">
