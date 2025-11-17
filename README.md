@@ -1,36 +1,74 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Todo App
 
-## Getting Started
+A Todo App built with **Next.js** and integrated with **Supabase**, allowing users to add, edit, delete, filter, and mark todos as done, query AI about their todos, with authentication and persistent data.
 
-First, run the development server:
+## Features
+
+* User authentication via Supabase
+* Persistent todos stored in Supabase database
+* Add, edit, delete, and filter todos
+* Mark todos as completed or not
+* Global server state with React Query for todos CRUD
+* Client state with Jotai for UI filtering
+* Profile page for viewing and updating user info
+* RAG based Queries, fetch relevant todos, and get AI-generated responses
+
+## Tech Stack
+
+* Next.js (App Router)
+* Supabase (Auth, Database & Functions)
+* Drizzle ORM
+* React Query (server state)
+* Jotai (client state)
+* React Hook Form + Yup
+* Tailwind CSS
+* Shadcn/ui
+* TypeScript
+* OpenAI API
+
+## Installation and Setup
+
+```bash
+# Clone the repository
+git clone https://github.com/abdulrafay-mergestack/todo-app-next.git
+
+# Navigate into the project directory
+cd todo-app-next
+
+# Install dependencies
+npm install
+```
+
+### 1. Set environment variables
+
+Create a `.env` file and add your Supabase credentials:
+
+```
+NEXT_PUBLIC_SUPABASE_URL=<your-supabase-url>
+NEXT_PUBLIC_SUPABASE_ANON_KEY=<your-supabase-anon-key>
+SUPABASE_SECRET_KEY=<your-supabase-secret-key>
+SUPABASE_DATABASE_URL=<your-supabase-database-url>
+```
+
+Also, create a .env in supabase/functions with these server-side variables:
+
+```
+SUPABASE_URL=<your-supabase-url>
+SUPABASE_SERVICE_ROLE_KEY=<your-supabase-service-role-key>
+SUPABASE_DB_URL=<your-supabase-database-url>
+OPENAI_API_KEY=<your-openai-api-key>
+```
+
+### 2. Run database migrations (Drizzle)
+
+```bash
+npm run db:migrate
+```
+
+### 3. Start the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Open your browser and go to **[http://localhost:3000](http://localhost:3000)**
