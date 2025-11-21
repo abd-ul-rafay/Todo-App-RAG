@@ -2,7 +2,7 @@ import { pinecone } from "@/clients.ts";
 
 export async function upsertEmbedding(
   todoId: string,
-  embedding: number[]
+  embedding: number[],
   createdBy: string,
   isDeleted: boolean
 ) {

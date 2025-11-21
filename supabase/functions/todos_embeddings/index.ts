@@ -11,7 +11,7 @@ serve(async (req) => {
 
     const id = todo.id;
 
-    if (op === "DELETE") {
+    if (op === "DELETE") { // when hard deleted by developer
       await deleteEmbedding(id);
     } else {
       const input = prepareEmbeddingsInput(todo);
