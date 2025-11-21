@@ -21,8 +21,8 @@ serve(async (req) => {
 
     console.log(
       `✅ Todo ID: ${id} | ${
-        todo.is_deleted ? "Deleted" : "Created"
-      } embeddings`
+        todo.is_deleted ? "Deleted" : todo.updated_by ? "Updated" : "Created"
+      } record`
     );
 
     return new Response(JSON.stringify({ todo }), { status: 200 });
