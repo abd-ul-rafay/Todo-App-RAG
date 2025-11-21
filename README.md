@@ -1,30 +1,31 @@
 # Todo App
 
-A Todo App built with **Next.js** and integrated with **Supabase**, allowing users to add, edit, delete, filter, and mark todos as done, query AI about their todos, with authentication and persistent data.
+A Todo App built with **Next.js** and integrated with **Supabase**, allowing users to add, edit, delete, filter, and mark todos as done, query AI about their todos, with authentication and persistent data using **Pinecone** for storing embeddings and performing vector similarity search for RAG based queries.
 
 ## Features
 
-* User authentication via Supabase
-* Persistent todos stored in Supabase database
-* Add, edit, delete, and filter todos
-* Mark todos as completed or not
-* Global server state with React Query for todos CRUD
-* Client state with Jotai for UI filtering
-* Profile page for viewing and updating user info
-* RAG based Queries, fetch relevant todos, and get AI-generated responses
+- User authentication via Supabase
+- Persistent todos stored in Supabase database
+- Add, edit, delete, and filter todos
+- Mark todos as completed or not
+- Global server state with React Query for todos CRUD
+- Client state with Jotai for UI filtering
+- Profile page for viewing and updating user info
+- RAG based Queries using Pinecone and get AI generated responses
 
 ## Tech Stack
 
-* Next.js (App Router)
-* Supabase (Auth, Database & Functions)
-* Drizzle ORM
-* React Query (server state)
-* Jotai (client state)
-* React Hook Form + Yup
-* Tailwind CSS
-* Shadcn/ui
-* TypeScript
-* OpenAI API
+- Next.js (app router)
+- Supabase (auth, DB & functions)
+- Drizzle ORM
+- React Query (server state)
+- Jotai (client state)
+- React Hook Form + Yup
+- Tailwind CSS
+- Shadcn/ui
+- TypeScript
+- OpenAI API
+- Pinecone (vector database & search)
 
 ## Installation and Setup
 
@@ -50,13 +51,11 @@ SUPABASE_SECRET_KEY=<your-supabase-secret-key>
 SUPABASE_DATABASE_URL=<your-supabase-database-url>
 ```
 
-Also, create a .env in supabase/functions with these server-side variables:
+Add these server side variables to supabase/functions in your local project and to functions/secrets in your Supabase project:
 
 ```
-SUPABASE_URL=<your-supabase-url>
-SUPABASE_SERVICE_ROLE_KEY=<your-supabase-service-role-key>
-SUPABASE_DB_URL=<your-supabase-database-url>
 OPENAI_API_KEY=<your-openai-api-key>
+PINECONE_API_KEY=<your-pinecone-api-key>
 ```
 
 ### 2. Run database migrations (Drizzle)
@@ -65,7 +64,14 @@ OPENAI_API_KEY=<your-openai-api-key>
 npm run db:migrate
 ```
 
-### 3. Start the development server
+### 3. Deploy supabase functions
+
+```bash
+npm run deploy:function todos_embeddings
+npm run deploy:function rag_todos
+```
+
+### 4. Start the development server
 
 ```bash
 npm run dev

@@ -13,7 +13,7 @@ export async function POST(req: NextRequest) {
     }
 
     const response = await fetch(
-      "https://nxemgbidfyxmmpuvwrai.supabase.co/functions/v1/rag_todos",
+      `${process.env.NEXT_PUBLIC_SUPABASE_URL}/functions/v1/rag_todos`,
       {
         method: "POST",
         headers: {

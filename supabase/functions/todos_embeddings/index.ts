@@ -2,7 +2,7 @@ import { serve } from "https://deno.land/std@0.170.0/http/server.ts";
 
 import createEmbeddings from "@/create_embeddings.ts";
 import prepareEmbeddingsInput from "@/prepare_input.ts";
-import { upsertEmbedding, deleteEmbedding } from "@/db_services.ts";
+import { upsertEmbedding, deleteEmbedding } from "@/pinecone_services.ts";
 
 serve(async (req) => {
   try {
@@ -10,20 +10,24 @@ serve(async (req) => {
     if (!todo) throw new Error("Missing todo in request");
 
     const id = todo.id;
-    let input = "";
 
-    if (todo.is_deleted || op === "DELETE") {
+    if (op === "DELETE") {
+      // when hard deleted by developer
       await deleteEmbedding(id);
     } else {
-      input = prepareEmbeddingsInput(todo);
+      const input = prepareEmbeddingsInput(todo);
       const embedding = await createEmbeddings(input);
-      await upsertEmbedding(id, todo.created_by, embedding);
+      await upsertEmbedding(id, embedding, todo.created_by, todo.is_deleted);
     }
 
     console.log(
       `✅ Todo ID: ${id} | ${
-        todo.is_deleted ? "Deleted" : "Created"
-      } embeddings${input ? ` | Input: ${input}` : ""}`
+        todo.is_deleted || op === "DELETE"
+          ? "Deleted"
+          : todo.updated_by
+          ? "Updated"
+          : "Created"
+      } record`
     );
 
     return new Response(JSON.stringify({ todo }), { status: 200 });
