@@ -11,7 +11,8 @@ serve(async (req) => {
 
     const id = todo.id;
 
-    if (op === "DELETE") { // when hard deleted by developer
+    if (op === "DELETE") {
+      // when hard deleted by developer
       await deleteEmbedding(id);
     } else {
       const input = prepareEmbeddingsInput(todo);
@@ -21,7 +22,11 @@ serve(async (req) => {
 
     console.log(
       `✅ Todo ID: ${id} | ${
-        todo.is_deleted ? "Deleted" : todo.updated_by ? "Updated" : "Created"
+        todo.is_deleted || op === "DELETE"
+          ? "Deleted"
+          : todo.updated_by
+          ? "Updated"
+          : "Created"
       } record`
     );
 
