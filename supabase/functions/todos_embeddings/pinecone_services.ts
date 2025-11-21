@@ -21,6 +21,6 @@ export async function upsertEmbedding(
 }
 
 export async function deleteEmbedding(todoId: string) {
-  const index = pinecone.index(INDEX_NAME);
+  const index = pinecone.index("todos");
   await index.deleteOne(todoId);
 }
