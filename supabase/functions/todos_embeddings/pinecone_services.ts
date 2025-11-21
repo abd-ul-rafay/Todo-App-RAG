@@ -2,8 +2,9 @@ import { pinecone } from "@/clients.ts";
 
 export async function upsertEmbedding(
   todoId: string,
-  createdBy: string,
   embedding: number[]
+  createdBy: string,
+  isDeleted: boolean
 ) {
   const index = pinecone.index("todos");
 
@@ -12,6 +13,7 @@ export async function upsertEmbedding(
     values: embedding,
     metadata: {
       created_by: createdBy,
+      is_deleted: isDeleted,
     },
   };
 

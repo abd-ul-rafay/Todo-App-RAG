@@ -14,11 +14,9 @@ serve(async (req) => {
     if (op === "DELETE") {
       await deleteEmbedding(id);
     } else {
-      if (todo.is_deleted != true) {
-        const input = prepareEmbeddingsInput(todo);
-        const embedding = await createEmbeddings(input);
-        await upsertEmbedding(id, todo.created_by, embedding);
-      }
+      const input = prepareEmbeddingsInput(todo);
+      const embedding = await createEmbeddings(input);
+      await upsertEmbedding(id, embedding, todo.created_by, todo.is_deleted);
     }
 
     console.log(
